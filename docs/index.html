@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chez Michelle · Pâtisserie</title>
+  <meta name="description" content="Catálogo de Chez Michelle Pâtisserie: tortas, galletas, postres para eventos y colecciones de temporada. Pedidos por WhatsApp.">
+  <link rel="icon" href="img/logo-azul.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="toprow">
+      <img class="logo" src="img/logo-blanco.png" alt="Chez Michelle Pâtisserie">
+      <div class="topbtns">
+        <button class="pill" id="cartBtn" type="button">Mi pedido · <span id="cartCount">0</span></button>
+      </div>
+    </div>
+    <nav class="seasons" id="seasonTabs" role="tablist" aria-label="Temporadas"></nav>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <h1 id="heroTitle">Cargando el catálogo…</h1>
+      <p id="heroSub"></p>
+      <span class="note hidden" id="heroNote"></span>
+    </section>
+    <div class="cats" id="cats" aria-label="Categorías"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty hidden" id="empty"></div>
+  </main>
+
+  <footer class="foot">
+    <div>
+      <div class="caps" style="color:#F4EEE4">Chez Michelle Pâtisserie</div>
+      <div id="footAddr"></div>
+      <div id="footHours"></div>
+    </div>
+    <div>Pedidos por WhatsApp: <span id="footWa"></span></div>
+  </footer>
+
+  <aside class="drawer" id="drawer" aria-label="Mi pedido">
+    <div class="dh"><h2>Mi pedido</h2><button class="x" id="closeCart" type="button" aria-label="Cerrar">×</button></div>
+    <div class="db">
+      <div id="cartList"></div>
+      <div class="tot"><span>Total estimado</span><span id="cartTotal">Bs 0</span></div>
+      <label class="fld">Tu nombre<input id="cName" autocomplete="name"></label>
+      <label class="fld">Fecha que lo necesitás<input id="cDate" type="date"></label>
+      <label class="fld">Algo más que debamos saber<textarea id="cNote" rows="2"></textarea></label>
+      <a class="big" id="sendWa" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar pedido por WhatsApp</a>
+      <div class="hint">Se abre WhatsApp con tu pedido escrito. Chez Michelle te confirma disponibilidad y el total final.</div>
+    </div>
+  </aside>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

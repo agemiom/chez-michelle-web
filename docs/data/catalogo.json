@@ -1,0 +1,1798 @@
+{
+ "seasons": [
+  {
+   "id": "navidad-2026",
+   "name": "Noël à la Maison · Navidad 2026",
+   "sub": "Una colección creada para celebrar, compartir y regalar.",
+   "note": "Pedidos hasta el [fecha límite] · Regalos corporativos personalizados",
+   "sort": 1,
+   "active": true,
+   "accent": "navidad"
+  },
+  {
+   "id": "tortas",
+   "name": "Tortas y cheesecakes",
+   "sub": "Para cumpleaños, sobremesas y celebraciones.",
+   "note": "Pedidos con al menos 2 días de anticipación",
+   "sort": 2,
+   "active": true,
+   "accent": "navy"
+  },
+  {
+   "id": "galletas",
+   "name": "Galletas",
+   "sub": "Cookies grandes, recién horneadas. Tip: 10 segundos en microondas o 2 minutos en horno a 180 °C.",
+   "note": "",
+   "sort": 3,
+   "active": true,
+   "accent": "rosa"
+  },
+  {
+   "id": "eventos",
+   "name": "Postres para eventos",
+   "sub": "Bocados para mesas dulces, cócteles y celebraciones.",
+   "note": "Mínimo 20 unidades por variedad · 3 días de anticipación",
+   "sort": 4,
+   "active": true,
+   "accent": "crema"
+  },
+  {
+   "id": "brunch",
+   "name": "Brunch en el local",
+   "sub": "Menú de desayuno y brunch de Chez Michelle.",
+   "note": "",
+   "sort": 5,
+   "active": false,
+   "accent": "navy"
+  }
+ ],
+ "products": [
+  {
+   "id": "panettone",
+   "name": "Panettone",
+   "category": "Para tu mesa",
+   "description": "Artesanal, de miga suave y aromática, en caja de colección. Chocolate (con leche, amargo y semi amargo) o frutas (pasas, damasco, cranberries y chocolate blanco con vainilla).",
+   "seasons": [
+    "navidad-2026"
+   ],
+   "prices": [
+    {
+     "label": "Mini 300 g",
+     "price": 120
+    },
+    {
+     "label": "Grande 650 g",
+     "price": 190
+    }
+   ],
+   "img": "img/productos/panettone.jpg",
+   "available": true,
+   "sort": 10
+  },
+  {
+   "id": "stollen",
+   "name": "Stollen",
+   "category": "Para tu mesa",
+   "description": "Tradicional alemán con corazón de mazapán. Almendra: dátiles, damasco, ciruela, almendras y chocolate 70%. Pistacho: blueberries, cranberries, naranja confitada, damasco y chocolate blanco.",
+   "seasons": [
+    "navidad-2026"
+   ],
+   "prices": [
+    {
+     "label": "Almendra",
+     "price": 230
+    },
+    {
+     "label": "Pistacho",
+     "price": 270
+    }
+   ],
+   "img": "img/productos/stollen.jpg",
+   "available": true,
+   "sort": 11
+  },
+  {
+   "id": "carmela",
+   "name": "Carmela",
+   "category": "Para tu mesa",
+   "description": "Torta de mousse de chocolate 70% en capas, con macaron sponge de pecanas, nougatine, brownie biscuit con caramelo salado y cremeux de caramelo y chocolate.",
+   "seasons": [
+    "navidad-2026"
+   ],
+   "prices": [
+    {
+     "label": "8–10 personas",
+     "price": 480
+    }
+   ],
+   "img": "img/productos/carmela.jpg",
+   "available": true,
+   "sort": 1
+  },
+  {
+   "id": "valencia",
+   "name": "Valencia",
+   "category": "Para tu mesa",
+   "description": "Torta de mousse de chocolate semi amargo en capas, con cremoso de naranja, dacquoise de avellanas caramelizadas, biscuit de chocolate y ganache montada de chocolate blanco con praliné.",
+   "seasons": [
+    "navidad-2026"
+   ],
+   "prices": [
+    {
+     "label": "8–10 personas",
+     "price": 480
+    }
+   ],
+   "img": "img/productos/valencia.jpg",
+   "available": true,
+   "sort": 2
+  },
+  {
+   "id": "malina",
+   "name": "Malina",
+   "category": "Para tu mesa",
+   "description": "Torta de mousse de chocolate 70% y frambuesa en capas, con cremoso de vainilla, galleta especiada linzer y ganache montada de chocolate blanco y vainilla.",
+   "seasons": [
+    "navidad-2026"
+   ],
+   "prices": [
+    {
+     "label": "8–10 personas",
+     "price": 480
+    }
+   ],
+   "img": "img/productos/malina.jpg",
+   "available": true,
+   "sort": 3
+  },
+  {
+   "id": "christmas-cheesecake",
+   "name": "Christmas Cheesecake",
+   "category": "Para tu mesa",
+   "description": "Cheesecake con especias navideñas, ganache especiado y ganache montado de chocolate blanco.",
+   "seasons": [
+    "navidad-2026"
+   ],
+   "prices": [
+    {
+     "label": "8–10 personas",
+     "price": 380
+    }
+   ],
+   "img": "img/productos/christmas-cheesecake.jpg",
+   "available": true,
+   "sort": 4
+  },
+  {
+   "id": "christmas-fruit-cake",
+   "name": "Christmas Fruit Cake",
+   "category": "Para tu mesa",
+   "description": "Torta húmeda navideña con especias y frutos secos.",
+   "seasons": [
+    "navidad-2026"
+   ],
+   "prices": [
+    {
+     "label": "8–10 personas",
+     "price": 220
+    }
+   ],
+   "img": "img/productos/christmas-fruit-cake.jpg",
+   "available": true,
+   "sort": 5
+  },
+  {
+   "id": "noel-cookie-boxes",
+   "name": "Noël Cookie Boxes",
+   "category": "Para regalar",
+   "description": "Lata con 13 galletas navideñas: viennese, linzer de frambuesa, London Fog, clusters, polvorones, medialunas de almendra, lace de caramelo, florentines, zimtsterne y gingerbread.",
+   "seasons": [
+    "navidad-2026"
+   ],
+   "prices": [
+    {
+     "label": "Petite Noël · 28 galletas",
+     "price": 250
+    },
+    {
+     "label": "Grand Noël · 52 galletas",
+     "price": 380
+    }
+   ],
+   "img": "img/productos/noel-cookie-boxes.jpg",
+   "available": true,
+   "sort": 20
+  },
+  {
+   "id": "cajas-de-chocolates-lettre",
+   "name": "Cajas de chocolates Lettre",
+   "category": "Para regalar",
+   "description": "Petite: trufas de chocolate amargo y licor, estrellas de mazapán, orangettes 70% y pâte de fruit. Grand: suma grageas de pan de especias y toffee navideño.",
+   "seasons": [
+    "navidad-2026"
+   ],
+   "prices": [
+    {
+     "label": "Petite Lettre",
+     "price": 350
+    },
+    {
+     "label": "Grand Lettre",
+     "price": 450
+    }
+   ],
+   "img": "img/productos/cajas-de-chocolates-lettre.jpg",
+   "available": true,
+   "sort": 21
+  },
+  {
+   "id": "toffee-navideno",
+   "name": "Toffee navideño",
+   "category": "Para regalar",
+   "description": "Toffee de arándanos, pistacho, pasas, damasco, cherry y naranja confitada con chocolate blanco y canela.",
+   "seasons": [
+    "navidad-2026"
+   ],
+   "prices": [
+    {
+     "label": "Unidad",
+     "price": 95
+    }
+   ],
+   "img": "img/productos/toffee-navideno.jpg",
+   "available": true,
+   "sort": 22
+  },
+  {
+   "id": "corona-de-macarons",
+   "name": "Corona de macarons",
+   "category": "Para regalar",
+   "description": "Caja en forma de corona con 19 macarons surtidos.",
+   "seasons": [
+    "navidad-2026"
+   ],
+   "prices": [
+    {
+     "label": "19 macarons",
+     "price": 300
+    }
+   ],
+   "img": "img/productos/corona-de-macarons.jpg",
+   "available": true,
+   "sort": 23
+  },
+  {
+   "id": "the-christmas-tree",
+   "name": "The Christmas Tree",
+   "category": "Para regalar",
+   "description": "Caja de macarons en forma de árbol con 10 macarons surtidos.",
+   "seasons": [
+    "navidad-2026"
+   ],
+   "prices": [
+    {
+     "label": "10 macarons",
+     "price": 210
+    }
+   ],
+   "img": "img/productos/the-christmas-tree.jpg",
+   "available": true,
+   "sort": 24
+  },
+  {
+   "id": "la-maison-de-noel",
+   "name": "La Maison de Noël",
+   "category": "Para regalar",
+   "description": "Caja ilustrada con 6 macarons surtidos.",
+   "seasons": [
+    "navidad-2026"
+   ],
+   "prices": [
+    {
+     "label": "6 macarons",
+     "price": 112
+    }
+   ],
+   "img": "img/productos/la-maison-de-noel.jpg",
+   "available": true,
+   "sort": 25
+  },
+  {
+   "id": "le-petit-toast",
+   "name": "Le Petit Toast",
+   "category": "Para empresas",
+   "description": "Pensada para regalo corporativo: un mini Chandon y 10 macarons surtidos.",
+   "seasons": [
+    "navidad-2026"
+   ],
+   "prices": [
+    {
+     "label": "Unidad",
+     "price": 330
+    }
+   ],
+   "img": "img/productos/le-petit-toast.jpg",
+   "available": true,
+   "sort": 30
+  },
+  {
+   "id": "la-selection-de-noel",
+   "name": "La Sélection de Noël",
+   "category": "Para empresas",
+   "description": "Canasto corporativo: Chandon 750 ml, corona de macarons, toffee navideño y panettone mini.",
+   "seasons": [
+    "navidad-2026"
+   ],
+   "prices": [
+    {
+     "label": "Canasto",
+     "price": 850
+    }
+   ],
+   "img": "img/productos/la-selection-de-noel.jpg",
+   "available": true,
+   "sort": 31
+  },
+  {
+   "id": "chocolate-dulce-de-leche-ganache-cake",
+   "name": "Chocolate, dulce de leche ganache cake",
+   "category": "Tortas",
+   "description": "Masa húmeda de chocolate, relleno de ganache 63% y dulce de leche, con drip de chocolate con leche.",
+   "seasons": [
+    "tortas"
+   ],
+   "prices": [
+    {
+     "label": "8/10 personas",
+     "price": 300
+    },
+    {
+     "label": "14/16 personas",
+     "price": 444
+    },
+    {
+     "label": "25/30 personas",
+     "price": 690
+    },
+    {
+     "label": "Personal",
+     "price": 60
+    }
+   ],
+   "img": "img/productos/chocolate-dulce-de-leche-ganache-cake.jpg",
+   "available": true,
+   "sort": 1
+  },
+  {
+   "id": "salted-caramel-carrot-cake",
+   "name": "Salted caramel carrot cake",
+   "category": "Tortas",
+   "description": "Masa húmeda de zanahoria con frosting de queso crema y caramelo salado de la casa.",
+   "seasons": [
+    "tortas"
+   ],
+   "prices": [
+    {
+     "label": "8/10 personas",
+     "price": 260
+    },
+    {
+     "label": "14/16 personas",
+     "price": 350
+    },
+    {
+     "label": "25/30 personas",
+     "price": 555
+    },
+    {
+     "label": "Personal",
+     "price": 55
+    }
+   ],
+   "img": "img/productos/salted-caramel-carrot-cake.jpg",
+   "available": true,
+   "sort": 2
+  },
+  {
+   "id": "red-velvet-cake",
+   "name": "Red velvet cake",
+   "category": "Tortas",
+   "description": "Masa húmeda de red velvet con frosting de queso crema y ganache montado de chocolate con leche.",
+   "seasons": [
+    "tortas"
+   ],
+   "prices": [
+    {
+     "label": "8/10 personas",
+     "price": 260
+    },
+    {
+     "label": "14/16 personas",
+     "price": 350
+    },
+    {
+     "label": "25/30 personas",
+     "price": 555
+    },
+    {
+     "label": "Personal",
+     "price": 55
+    }
+   ],
+   "img": "img/productos/red-velvet-cake.jpg",
+   "available": true,
+   "sort": 3
+  },
+  {
+   "id": "manjar-de-nuez",
+   "name": "Manjar de nuez",
+   "category": "Tortas",
+   "description": "Masa húmeda de nuez con manjar de nuez y ganache montado de café y chocolate blanco.",
+   "seasons": [
+    "tortas"
+   ],
+   "prices": [
+    {
+     "label": "8/10 personas",
+     "price": 360
+    },
+    {
+     "label": "14/16 personas",
+     "price": 475
+    },
+    {
+     "label": "25/30 personas",
+     "price": 705
+    },
+    {
+     "label": "Personal",
+     "price": 70
+    }
+   ],
+   "img": "img/productos/manjar-de-nuez.jpg",
+   "available": true,
+   "sort": 4
+  },
+  {
+   "id": "cuatro-leches",
+   "name": "Cuatro leches",
+   "category": "Tortas",
+   "description": "Masa humedecida en cuatro leches, con crema y canela.",
+   "seasons": [
+    "tortas"
+   ],
+   "prices": [
+    {
+     "label": "14/16 personas",
+     "price": 320
+    },
+    {
+     "label": "20/25 personas",
+     "price": 440
+    },
+    {
+     "label": "Personal",
+     "price": 55
+    }
+   ],
+   "img": "img/productos/cuatro-leches.jpg",
+   "available": true,
+   "sort": 5
+  },
+  {
+   "id": "honey-dulce-de-leche-cake",
+   "name": "Honey dulce de leche cake",
+   "category": "Tortas",
+   "description": "Finas capas de masa de miel con namelaka de dulce de leche.",
+   "seasons": [
+    "tortas"
+   ],
+   "prices": [
+    {
+     "label": "8/10 personas",
+     "price": 260
+    },
+    {
+     "label": "14/16 personas",
+     "price": 350
+    },
+    {
+     "label": "25/30 personas",
+     "price": 555
+    },
+    {
+     "label": "Personal",
+     "price": 55
+    }
+   ],
+   "img": "img/productos/honey-dulce-de-leche-cake.jpg",
+   "available": true,
+   "sort": 6
+  },
+  {
+   "id": "opera",
+   "name": "Opera",
+   "category": "Tortas",
+   "description": "Jaconde de almendras con café, ganache de chocolate 63% y crema de café, decorada con macarons.",
+   "seasons": [
+    "tortas"
+   ],
+   "prices": [
+    {
+     "label": "8/10 personas",
+     "price": 360
+    },
+    {
+     "label": "14/16 personas",
+     "price": 470
+    },
+    {
+     "label": "20/25 personas",
+     "price": 705
+    },
+    {
+     "label": "Personal",
+     "price": 55
+    }
+   ],
+   "img": "img/productos/opera.jpg",
+   "available": true,
+   "sort": 7
+  },
+  {
+   "id": "sacher",
+   "name": "Sacher",
+   "category": "Tortas",
+   "description": "Masa sacher de chocolate y almendra, ganache 70% y gelificado de frambuesa.",
+   "seasons": [
+    "tortas"
+   ],
+   "prices": [
+    {
+     "label": "8/10 personas",
+     "price": 340
+    },
+    {
+     "label": "14/16 personas",
+     "price": 480
+    },
+    {
+     "label": "20/25 personas",
+     "price": 670
+    },
+    {
+     "label": "Personal",
+     "price": 55
+    }
+   ],
+   "img": "img/productos/sacher.jpg",
+   "available": true,
+   "sort": 8
+  },
+  {
+   "id": "paul",
+   "name": "Paul",
+   "category": "Tortas",
+   "description": "Brownie húmedo con ganache de chocolate amargo y con leche, dulce de leche y mini macarons.",
+   "seasons": [
+    "tortas"
+   ],
+   "prices": [
+    {
+     "label": "8/10 personas",
+     "price": 320
+    },
+    {
+     "label": "14/16 personas",
+     "price": 500
+    },
+    {
+     "label": "25/30 personas",
+     "price": 580
+    },
+    {
+     "label": "Personal",
+     "price": 55
+    }
+   ],
+   "img": "img/productos/paul.jpg",
+   "available": true,
+   "sort": 9
+  },
+  {
+   "id": "chocolate-macaron-xl-cake",
+   "name": "Chocolate macaron XL cake",
+   "category": "Tortas",
+   "description": "Macaron de chocolate, gianduja de avellana, fondant de chocolate y cremoso de dos chocolates.",
+   "seasons": [
+    "tortas"
+   ],
+   "prices": [
+    {
+     "label": "8/10 personas",
+     "price": 360
+    },
+    {
+     "label": "14/16 personas",
+     "price": 550
+    },
+    {
+     "label": "Personal",
+     "price": 66
+    }
+   ],
+   "img": "img/productos/chocolate-macaron-xl-cake.jpg",
+   "available": true,
+   "sort": 10
+  },
+  {
+   "id": "juliette",
+   "name": "Juliette",
+   "category": "Tortas",
+   "description": "Pavlova de merengue con gelificado de frambuesa, Nutella, dulce de leche y ganache montado de chocolate blanco y vainilla, con frutos rojos.",
+   "seasons": [
+    "tortas"
+   ],
+   "prices": [
+    {
+     "label": "8/10 personas",
+     "price": 360
+    },
+    {
+     "label": "14/16 personas",
+     "price": 550
+    },
+    {
+     "label": "25/30 personas",
+     "price": 750
+    },
+    {
+     "label": "Personal",
+     "price": 55
+    }
+   ],
+   "img": "img/productos/juliette.jpg",
+   "available": true,
+   "sort": 11
+  },
+  {
+   "id": "st-honore",
+   "name": "St. Honoré",
+   "category": "Tortas",
+   "description": "Base de hojaldre coronada con profiteroles de crema pastelera de vainilla y caramelo salado, y ganache montado de chocolate blanco.",
+   "seasons": [
+    "tortas"
+   ],
+   "prices": [
+    {
+     "label": "8/10 personas",
+     "price": 360
+    },
+    {
+     "label": "14/16 personas",
+     "price": 550
+    },
+    {
+     "label": "25/30 personas",
+     "price": 750
+    },
+    {
+     "label": "Personal",
+     "price": 55
+    }
+   ],
+   "img": "img/productos/st-honore.jpg",
+   "available": true,
+   "sort": 12
+  },
+  {
+   "id": "carmela-tortas",
+   "name": "Carmela",
+   "category": "Tortas de mousse",
+   "description": "Mousse de chocolate 70% en capas con macaron sponge de almendras, nougatine, brownie con caramelo salado y cremeux de caramelo y chocolate.",
+   "seasons": [
+    "tortas"
+   ],
+   "prices": [
+    {
+     "label": "8/10 personas",
+     "price": 360
+    },
+    {
+     "label": "14/16 personas",
+     "price": 555
+    }
+   ],
+   "img": "img/productos/carmela-tortas.jpg",
+   "available": true,
+   "sort": 13
+  },
+  {
+   "id": "lima",
+   "name": "Lima",
+   "category": "Tortas de mousse",
+   "description": "Mousse de limón en capas con crema y curd de limón, dacquoise de limón, sablé breton y merengue.",
+   "seasons": [
+    "tortas"
+   ],
+   "prices": [
+    {
+     "label": "14/16 personas",
+     "price": 420
+    }
+   ],
+   "img": "img/productos/lima.jpg",
+   "available": true,
+   "sort": 14
+  },
+  {
+   "id": "cheesecake-de-nutella",
+   "name": "Cheesecake de Nutella",
+   "category": "Cheesecakes",
+   "description": "Cheesecake al horno con Nutella, ganache de Nutella, ganache montado de chocolate con leche y Ferrero Rocher.",
+   "seasons": [
+    "tortas"
+   ],
+   "prices": [
+    {
+     "label": "8/10 personas",
+     "price": 360
+    },
+    {
+     "label": "14/16 personas",
+     "price": 550
+    },
+    {
+     "label": "Personal",
+     "price": 55
+    }
+   ],
+   "img": "img/productos/cheesecake-de-nutella.jpg",
+   "available": true,
+   "sort": 20
+  },
+  {
+   "id": "cheesecake-de-dulce-de-leche",
+   "name": "Cheesecake de dulce de leche",
+   "category": "Cheesecakes",
+   "description": "Cheesecake al horno con dulce de leche y ganache montado de chocolate blanco.",
+   "seasons": [
+    "tortas"
+   ],
+   "prices": [
+    {
+     "label": "8/10 personas",
+     "price": 360
+    },
+    {
+     "label": "14/16 personas",
+     "price": 550
+    },
+    {
+     "label": "Personal",
+     "price": 55
+    }
+   ],
+   "img": "img/productos/cheesecake-de-dulce-de-leche.jpg",
+   "available": true,
+   "sort": 21
+  },
+  {
+   "id": "cheesecake-oreo-cookies-and-cream",
+   "name": "Cheesecake Oreo cookies and cream",
+   "category": "Cheesecakes",
+   "description": "Cheesecake de queso crema y chocolate blanco con Oreo, ganache de Oreo y de chocolate amargo.",
+   "seasons": [
+    "tortas"
+   ],
+   "prices": [
+    {
+     "label": "8/10 personas",
+     "price": 360
+    },
+    {
+     "label": "14/16 personas",
+     "price": 550
+    },
+    {
+     "label": "Personal",
+     "price": 55
+    }
+   ],
+   "img": "img/productos/cheesecake-oreo-cookies-and-cream.jpg",
+   "available": true,
+   "sort": 22
+  },
+  {
+   "id": "new-york-cheesecake-de-frutos-rojos",
+   "name": "New York cheesecake de frutos rojos",
+   "category": "Cheesecakes",
+   "description": "Clásico New York al horno con ganache montado de vainilla, gelificado y frutos rojos frescos.",
+   "seasons": [
+    "tortas"
+   ],
+   "prices": [
+    {
+     "label": "8/10 personas",
+     "price": 360
+    },
+    {
+     "label": "14/16 personas",
+     "price": 550
+    },
+    {
+     "label": "Personal",
+     "price": 55
+    }
+   ],
+   "img": "img/productos/new-york-cheesecake-de-frutos-rojos.jpg",
+   "available": true,
+   "sort": 23
+  },
+  {
+   "id": "lime-pie",
+   "name": "Lime pie",
+   "category": "Tartas y clásicos",
+   "description": "Crust de galleta, relleno de pie de lima y merengue italiano.",
+   "seasons": [
+    "tortas"
+   ],
+   "prices": [
+    {
+     "label": "8/10 personas",
+     "price": 320
+    },
+    {
+     "label": "14/16 personas",
+     "price": 465
+    },
+    {
+     "label": "Personal",
+     "price": 48
+    }
+   ],
+   "img": "img/productos/lime-pie.jpg",
+   "available": true,
+   "sort": 30
+  },
+  {
+   "id": "creme-caramel",
+   "name": "Crème caramel",
+   "category": "Tartas y clásicos",
+   "description": "Suave y cremoso, con caramelo líquido e hilos de dulce de leche.",
+   "seasons": [
+    "tortas"
+   ],
+   "prices": [
+    {
+     "label": "8/10 personas",
+     "price": 250
+    },
+    {
+     "label": "14/16 personas",
+     "price": 350
+    },
+    {
+     "label": "Personal",
+     "price": 45
+    }
+   ],
+   "img": "img/productos/creme-caramel.jpg",
+   "available": true,
+   "sort": 31
+  },
+  {
+   "id": "poppy-seed-orange-pound-cake",
+   "name": "Poppy seed orange pound cake",
+   "category": "Tartas y clásicos",
+   "description": "Budín húmedo de naranja y semillas de amapola con glasé de naranja.",
+   "seasons": [
+    "tortas"
+   ],
+   "prices": [
+    {
+     "label": "10/12 personas",
+     "price": 210
+    }
+   ],
+   "img": "img/productos/poppy-seed-orange-pound-cake.jpg",
+   "available": true,
+   "sort": 32
+  },
+  {
+   "id": "tarta-de-peras-y-almendra",
+   "name": "Tarta de peras y almendra",
+   "category": "Tartas y clásicos",
+   "description": "Pâte sucrée con crema de almendra española y peras en almíbar de vainilla.",
+   "seasons": [
+    "tortas"
+   ],
+   "prices": [
+    {
+     "label": "8/10 personas",
+     "price": 250
+    },
+    {
+     "label": "14/16 personas",
+     "price": 390
+    },
+    {
+     "label": "Personal",
+     "price": 45
+    }
+   ],
+   "img": "",
+   "available": true,
+   "sort": 33
+  },
+  {
+   "id": "original",
+   "name": "Original",
+   "category": "Cookies",
+   "description": "Masa de vainilla, chips de chocolate amargo, semi amargo y de leche, con flor de sal.",
+   "seasons": [
+    "galletas"
+   ],
+   "prices": [
+    {
+     "label": "Unidad",
+     "price": 25
+    }
+   ],
+   "img": "img/productos/original.jpg",
+   "available": true,
+   "sort": 1
+  },
+  {
+   "id": "triple-chocolate-fudge",
+   "name": "Triple chocolate fudge",
+   "category": "Cookies",
+   "description": "Masa de chocolate con chips de chocolate amargo, semi amargo y de leche.",
+   "seasons": [
+    "galletas"
+   ],
+   "prices": [
+    {
+     "label": "Unidad",
+     "price": 25
+    }
+   ],
+   "img": "img/productos/triple-chocolate-fudge.jpg",
+   "available": true,
+   "sort": 2
+  },
+  {
+   "id": "m-m-oatmeal",
+   "name": "M&M oatmeal",
+   "category": "Cookies",
+   "description": "Masa de avena, chips de chocolate semi amargo y M&M's.",
+   "seasons": [
+    "galletas"
+   ],
+   "prices": [
+    {
+     "label": "Unidad",
+     "price": 25
+    }
+   ],
+   "img": "img/productos/m-m-oatmeal.jpg",
+   "available": true,
+   "sort": 3
+  },
+  {
+   "id": "white-chocolate-macadamia",
+   "name": "White chocolate macadamia",
+   "category": "Cookies",
+   "description": "Masa de vainilla, chocolate blanco y macadamia tostada.",
+   "seasons": [
+    "galletas"
+   ],
+   "prices": [
+    {
+     "label": "Unidad",
+     "price": 25
+    }
+   ],
+   "img": "img/productos/white-chocolate-macadamia.jpg",
+   "available": true,
+   "sort": 4
+  },
+  {
+   "id": "oreo-cookies-cream",
+   "name": "Oreo cookies & cream",
+   "category": "Cookies",
+   "description": "Masa de vainilla, chocolate blanco y Oreo.",
+   "seasons": [
+    "galletas"
+   ],
+   "prices": [
+    {
+     "label": "Unidad",
+     "price": 25
+    }
+   ],
+   "img": "img/productos/oreo-cookies-cream.jpg",
+   "available": true,
+   "sort": 5
+  },
+  {
+   "id": "twix",
+   "name": "Twix",
+   "category": "Cookies",
+   "description": "Masa de vainilla, chocolate con leche y toffee, rellena de caramelo salado.",
+   "seasons": [
+    "galletas"
+   ],
+   "prices": [
+    {
+     "label": "Unidad",
+     "price": 25
+    }
+   ],
+   "img": "img/productos/twix.jpg",
+   "available": true,
+   "sort": 6
+  },
+  {
+   "id": "kitkat-dulce-de-leche",
+   "name": "KitKat & dulce de leche",
+   "category": "Cookies",
+   "description": "Masa de vainilla, chocolate blanco y con leche y KitKat, rellena de dulce de leche.",
+   "seasons": [
+    "galletas"
+   ],
+   "prices": [
+    {
+     "label": "Unidad",
+     "price": 25
+    }
+   ],
+   "img": "img/productos/kitkat-dulce-de-leche.jpg",
+   "available": true,
+   "sort": 7
+  },
+  {
+   "id": "snickers",
+   "name": "Snickers",
+   "category": "Cookies",
+   "description": "Masa de peanut butter, chocolate semi amargo, rellena de peanut butter y caramelo salado.",
+   "seasons": [
+    "galletas"
+   ],
+   "prices": [
+    {
+     "label": "Unidad",
+     "price": 25
+    }
+   ],
+   "img": "img/productos/snickers.jpg",
+   "available": true,
+   "sort": 8
+  },
+  {
+   "id": "lemon-pie",
+   "name": "Lemon pie",
+   "category": "Cookies",
+   "description": "Masa de limón, crumble de galleta, dulce de leche y merengue italiano.",
+   "seasons": [
+    "galletas"
+   ],
+   "prices": [
+    {
+     "label": "Unidad",
+     "price": 25
+    }
+   ],
+   "img": "img/productos/lemon-pie.jpg",
+   "available": true,
+   "sort": 9
+  },
+  {
+   "id": "nutella-brookie",
+   "name": "Nutella brookie",
+   "category": "Cookies",
+   "description": "Fusión de la original y la triple chocolate, rellena de Nutella.",
+   "seasons": [
+    "galletas"
+   ],
+   "prices": [
+    {
+     "label": "Unidad",
+     "price": 25
+    }
+   ],
+   "img": "img/productos/nutella-brookie.jpg",
+   "available": true,
+   "sort": 10
+  },
+  {
+   "id": "red-velvet-oreo",
+   "name": "Red velvet Oreo",
+   "category": "Cookies",
+   "description": "Masa red velvet, chocolate blanco y con leche y Oreo, rellena de Nutella.",
+   "seasons": [
+    "galletas"
+   ],
+   "prices": [
+    {
+     "label": "Unidad",
+     "price": 25
+    }
+   ],
+   "img": "img/productos/red-velvet-oreo.jpg",
+   "available": true,
+   "sort": 11
+  },
+  {
+   "id": "pistacho-white-chocolate",
+   "name": "Pistacho white chocolate",
+   "category": "Cookies",
+   "description": "Masa de vainilla, chocolate blanco y pistacho, rellena de pasta de pistacho con ganache de pistacho.",
+   "seasons": [
+    "galletas"
+   ],
+   "prices": [
+    {
+     "label": "Unidad",
+     "price": 25
+    }
+   ],
+   "img": "img/productos/pistacho-white-chocolate.jpg",
+   "available": true,
+   "sort": 12
+  },
+  {
+   "id": "caja-de-6-cookies",
+   "name": "Caja de 6 cookies",
+   "category": "Cajas",
+   "description": "Seis cookies a tu elección.",
+   "seasons": [
+    "galletas"
+   ],
+   "prices": [
+    {
+     "label": "6 unidades",
+     "price": 150
+    }
+   ],
+   "img": "img/productos/caja-de-6-cookies.jpg",
+   "available": true,
+   "sort": 20
+  },
+  {
+   "id": "opera-eventos",
+   "name": "Opera",
+   "category": "Bocados",
+   "description": "Jaconde de almendra, ganache de chocolate y crema de café.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Unidad · mín. 20",
+     "price": 18
+    }
+   ],
+   "img": "img/productos/opera-eventos.jpg",
+   "available": true,
+   "sort": 1
+  },
+  {
+   "id": "tarta-pasion",
+   "name": "Tarta pasión",
+   "category": "Bocados",
+   "description": "Sablé de chocolate, curd y caramelo de maracuyá, ganache de chocolate amargo.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Unidad · mín. 20",
+     "price": 17
+    }
+   ],
+   "img": "img/productos/tarta-pasion.jpg",
+   "available": true,
+   "sort": 2
+  },
+  {
+   "id": "paul-eventos",
+   "name": "Paul",
+   "category": "Bocados",
+   "description": "Brownie húmedo, ganache de chocolate amargo y con leche, dulce de leche.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Unidad · mín. 20",
+     "price": 18
+    }
+   ],
+   "img": "img/productos/paul-eventos.jpg",
+   "available": true,
+   "sort": 3
+  },
+  {
+   "id": "mini-lemon-macaron-tart",
+   "name": "Mini lemon macaron tart",
+   "category": "Bocados",
+   "description": "Sablé de almendra y vainilla, curd de limón, merengue y mini macaron de frambuesa.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Unidad · mín. 20",
+     "price": 18
+    }
+   ],
+   "img": "img/productos/mini-lemon-macaron-tart.jpg",
+   "available": true,
+   "sort": 4
+  },
+  {
+   "id": "mini-juliette",
+   "name": "Mini Juliette",
+   "category": "Bocados",
+   "description": "Merengue, gelificado de frambuesa, Nutella, ganache montado de chocolate blanco y frutos rojos.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Unidad · mín. 20",
+     "price": 18
+    }
+   ],
+   "img": "img/productos/mini-juliette.jpg",
+   "available": true,
+   "sort": 5
+  },
+  {
+   "id": "apricity",
+   "name": "Apricity",
+   "category": "Bocados",
+   "description": "Sablé de almendras, gelée de frambuesa, frangipane, mousseline de vainilla y frutos rojos.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Unidad · mín. 20",
+     "price": 18
+    }
+   ],
+   "img": "img/productos/apricity.jpg",
+   "available": true,
+   "sort": 6
+  },
+  {
+   "id": "sacher-de-frambuesa",
+   "name": "Sacher de frambuesa",
+   "category": "Bocados",
+   "description": "Jaconde de chocolate, ganache 70% y gelificado de frambuesa.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Unidad · mín. 20",
+     "price": 18
+    }
+   ],
+   "img": "img/productos/sacher-de-frambuesa.jpg",
+   "available": true,
+   "sort": 7
+  },
+  {
+   "id": "theater",
+   "name": "Theater",
+   "category": "Bocados",
+   "description": "Fusión de Sacher y Opera.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Unidad · mín. 20",
+     "price": 20
+    }
+   ],
+   "img": "img/productos/theater.jpg",
+   "available": true,
+   "sort": 8
+  },
+  {
+   "id": "mini-tarte-citron",
+   "name": "Mini tarte citron",
+   "category": "Bocados",
+   "description": "Sablé de almendra, praliné de avellanas, curd de limón y merengue italiano.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Unidad · mín. 20",
+     "price": 18
+    }
+   ],
+   "img": "img/productos/mini-tarte-citron.jpg",
+   "available": true,
+   "sort": 9
+  },
+  {
+   "id": "mini-lemon-pie",
+   "name": "Mini lemon pie",
+   "category": "Bocados",
+   "description": "Crust de galletas, pie de lima y merengue italiano.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Unidad · mín. 20",
+     "price": 18
+    }
+   ],
+   "img": "img/productos/mini-lemon-pie.jpg",
+   "available": true,
+   "sort": 10
+  },
+  {
+   "id": "mini-choux-st-honore",
+   "name": "Mini choux St. Honoré",
+   "category": "Bocados",
+   "description": "Profiterol con crema pastelera, caramelo salado y ganache montado de chocolate blanco.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Unidad · mín. 20",
+     "price": 16
+    }
+   ],
+   "img": "img/productos/mini-choux-st-honore.jpg",
+   "available": true,
+   "sort": 11
+  },
+  {
+   "id": "choux-frutos-rojos",
+   "name": "Choux frutos rojos",
+   "category": "Bocados",
+   "description": "Profiterol con crema pastelera, gelificado y ganache montado de frutos rojos.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Unidad · mín. 20",
+     "price": 16
+    }
+   ],
+   "img": "img/productos/choux-frutos-rojos.jpg",
+   "available": true,
+   "sort": 12
+  },
+  {
+   "id": "mini-eclair-frutos-rojos",
+   "name": "Mini éclair frutos rojos",
+   "category": "Bocados",
+   "description": "Crema pastelera de frutos rojos, gelificado de frambuesa y ganache montado de frutilla.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Unidad · mín. 20",
+     "price": 25
+    }
+   ],
+   "img": "img/productos/mini-eclair-frutos-rojos.jpg",
+   "available": true,
+   "sort": 13
+  },
+  {
+   "id": "mini-eclair-de-avellanas",
+   "name": "Mini éclair de avellanas",
+   "category": "Bocados",
+   "description": "Crema pastelera y praliné de avellanas, con Nutella.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Unidad · mín. 20",
+     "price": 25
+    }
+   ],
+   "img": "img/productos/mini-eclair-de-avellanas.jpg",
+   "available": true,
+   "sort": 14
+  },
+  {
+   "id": "mini-eclair-st-honore",
+   "name": "Mini éclair St. Honoré",
+   "category": "Bocados",
+   "description": "Crema pastelera de vainilla, caramelo salado y ganache montado de chocolate blanco.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Unidad · mín. 20",
+     "price": 25
+    }
+   ],
+   "img": "img/productos/mini-eclair-st-honore.jpg",
+   "available": true,
+   "sort": 15
+  },
+  {
+   "id": "mini-suspiro-limeno",
+   "name": "Mini suspiro limeño",
+   "category": "Bocados",
+   "description": "Manjar de olla, merengue y canela.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Unidad · mín. 20",
+     "price": 18
+    }
+   ],
+   "img": "img/productos/mini-suspiro-limeno.jpg",
+   "available": true,
+   "sort": 16
+  },
+  {
+   "id": "mini-pavlova-de-mango-y-maracuya",
+   "name": "Mini pavlova de mango y maracuyá",
+   "category": "Bocados",
+   "description": "Merengue, gelificado de maracuyá y mango, crema de vainilla.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Unidad · mín. 20",
+     "price": 18
+    }
+   ],
+   "img": "img/productos/mini-pavlova-de-mango-y-maracuya.jpg",
+   "available": true,
+   "sort": 17
+  },
+  {
+   "id": "juliette-individual",
+   "name": "Juliette individual",
+   "category": "Bocados",
+   "description": "Pavlova personal para servir en plato.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Unidad · mín. 20",
+     "price": 50
+    }
+   ],
+   "img": "img/productos/juliette-individual.jpg",
+   "available": true,
+   "sort": 18
+  },
+  {
+   "id": "creme-brulee",
+   "name": "Crème brûlée",
+   "category": "Bocados",
+   "description": "Con azúcar caramelizada.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Unidad · mín. 20",
+     "price": 18
+    }
+   ],
+   "img": "img/productos/creme-brulee.jpg",
+   "available": true,
+   "sort": 19
+  },
+  {
+   "id": "mini-mousse-de-chocolate",
+   "name": "Mini mousse de chocolate",
+   "category": "Bocados",
+   "description": "Jaconde de almendra, centro de caramelo y praliné, mousse de chocolate.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Unidad · mín. 20",
+     "price": 25
+    }
+   ],
+   "img": "img/productos/mini-mousse-de-chocolate.jpg",
+   "available": true,
+   "sort": 20
+  },
+  {
+   "id": "mini-cheesecake-de-dulce-de-leche",
+   "name": "Mini cheesecake de dulce de leche",
+   "category": "Bocados",
+   "description": "Crust de galletas, cheesecake de dulce de leche, ganache montado y mini macaron.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Unidad · mín. 20",
+     "price": 25
+    }
+   ],
+   "img": "img/productos/mini-cheesecake-de-dulce-de-leche.jpg",
+   "available": true,
+   "sort": 21
+  },
+  {
+   "id": "cupcakes",
+   "name": "Cupcakes",
+   "category": "Bocados",
+   "description": "Chocolate con centro de dulce de leche y ganache amargo.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Unidad · mín. 20",
+     "price": 25
+    }
+   ],
+   "img": "img/productos/cupcakes.jpg",
+   "available": true,
+   "sort": 22
+  },
+  {
+   "id": "mini-tarta-de-peras-y-almendra",
+   "name": "Mini tarta de peras y almendra",
+   "category": "Bocados",
+   "description": "Pâte sucrée, frangipane y peras en almíbar de vainilla.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Unidad · mín. 20",
+     "price": 25
+    }
+   ],
+   "img": "img/productos/mini-tarta-de-peras-y-almendra.jpg",
+   "available": true,
+   "sort": 23
+  },
+  {
+   "id": "mini-tarta-de-frutos-secos-y-caramelo",
+   "name": "Mini tarta de frutos secos y caramelo",
+   "category": "Bocados",
+   "description": "Pâte sucrée, caramelo salado y frutos secos.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Unidad · mín. 20",
+     "price": 28
+    }
+   ],
+   "img": "",
+   "available": true,
+   "sort": 24
+  },
+  {
+   "id": "mini-cakes-con-macaron-personalizado",
+   "name": "Mini cakes con macaron personalizado",
+   "category": "Bocados",
+   "description": "Torta de chocolate, ganache amargo, dulce de leche y macaron personalizado.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Unidad · mín. 20",
+     "price": 55
+    }
+   ],
+   "img": "img/productos/mini-cakes-con-macaron-personalizado.jpg",
+   "available": true,
+   "sort": 25
+  },
+  {
+   "id": "cajitas-con-toffee",
+   "name": "Cajitas con toffee",
+   "category": "Bocados",
+   "description": "Caja de acetato con toffees de avellana y chocolate 70%.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Unidad · mín. 20",
+     "price": 41
+    }
+   ],
+   "img": "img/productos/cajitas-con-toffee.jpg",
+   "available": true,
+   "sort": 26
+  },
+  {
+   "id": "toffee-en-tabla",
+   "name": "Toffee en tabla",
+   "category": "Packs y mesas",
+   "description": "Para cortar en la mesa.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Tabla",
+     "price": 600
+    }
+   ],
+   "img": "img/productos/toffee-en-tabla.jpg",
+   "available": true,
+   "sort": 40
+  },
+  {
+   "id": "grageas",
+   "name": "Grageas",
+   "category": "Packs y mesas",
+   "description": "De avellana y chocolate amargo.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Por pedido",
+     "price": 600
+    }
+   ],
+   "img": "img/productos/grageas.jpg",
+   "available": true,
+   "sort": 41
+  },
+  {
+   "id": "pack-de-cookies",
+   "name": "Pack de cookies",
+   "category": "Packs y mesas",
+   "description": "24 galletas de 60 g, triple chocolate chip o M&M oatmeal.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "24 unidades",
+     "price": 320
+    }
+   ],
+   "img": "img/productos/pack-de-cookies.jpg",
+   "available": true,
+   "sort": 42
+  },
+  {
+   "id": "mini-cookies",
+   "name": "Mini cookies",
+   "category": "Packs y mesas",
+   "description": "30 mini triple chocolate chip.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "30 unidades",
+     "price": 240
+    }
+   ],
+   "img": "img/productos/mini-cookies.jpg",
+   "available": true,
+   "sort": 43
+  },
+  {
+   "id": "pain-au-chocolat",
+   "name": "Pain au chocolat",
+   "category": "Viennoiserie y salados",
+   "description": "Con chocolate amargo.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Pedido mínimo de 8",
+     "price": 224
+    }
+   ],
+   "img": "img/productos/pain-au-chocolat.jpg",
+   "available": true,
+   "sort": 60
+  },
+  {
+   "id": "croissants-de-almendra",
+   "name": "Croissants de almendra",
+   "category": "Viennoiserie y salados",
+   "description": "Double baked con almendra española.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Pedido mínimo de 8",
+     "price": 240
+    }
+   ],
+   "img": "img/productos/croissants-de-almendra.jpg",
+   "available": true,
+   "sort": 61
+  },
+  {
+   "id": "cruffin-de-nutella-o-dulce-de-leche",
+   "name": "Cruffin de Nutella o dulce de leche",
+   "category": "Viennoiserie y salados",
+   "description": "Relleno, con avellanas caramelizadas.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Pedido mínimo de 8",
+     "price": 224
+    }
+   ],
+   "img": "img/productos/cruffin-de-nutella-o-dulce-de-leche.jpg",
+   "available": true,
+   "sort": 62
+  },
+  {
+   "id": "mini-croissants-de-pernil-y-queso",
+   "name": "Mini croissants de pernil y queso",
+   "category": "Viennoiserie y salados",
+   "description": "Pernil ahumado y queso.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Pedido mínimo de 8",
+     "price": 240
+    }
+   ],
+   "img": "img/productos/mini-croissants-de-pernil-y-queso.jpg",
+   "available": true,
+   "sort": 63
+  },
+  {
+   "id": "mini-quiche",
+   "name": "Mini quiche",
+   "category": "Viennoiserie y salados",
+   "description": "Cuatro quesos, jamón serrano, rúcula y tomates cherry.",
+   "seasons": [
+    "eventos"
+   ],
+   "prices": [
+    {
+     "label": "Pedido mínimo de 8",
+     "price": 200
+    }
+   ],
+   "img": "img/productos/mini-quiche.jpg",
+   "available": true,
+   "sort": 64
+  }
+ ],
+ "settings": {
+  "wa": "59176673762",
+  "hours": "",
+  "addr": ""
+ }
+}

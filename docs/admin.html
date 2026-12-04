@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Chez Michelle · Administrar</title>
+  <link rel="icon" href="img/logo-azul.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top" style="padding-bottom:22px">
+    <div class="toprow">
+      <img class="logo" src="img/logo-blanco.png" alt="Chez Michelle Pâtisserie">
+      <div class="topbtns">
+        <a class="pill" href="./">Ver catálogo</a>
+        <button class="pill hidden" id="logout" type="button">Salir</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="noDb" class="login hidden">
+    <h1>Falta conectar Supabase</h1>
+    <p>El panel necesita la base de datos. Completá <code>js/config.js</code> con los datos de Supabase (ver README).</p>
+  </section>
+
+  <form id="loginForm" class="login hidden">
+    <h1>Administrar</h1>
+    <label class="fld">Email<input id="lEmail" type="email" autocomplete="username" required></label>
+    <label class="fld">Contraseña<input id="lPass" type="password" autocomplete="current-password" required></label>
+    <button class="big" type="submit">Entrar</button>
+    <div class="msg" id="lMsg" role="status"></div>
+  </form>
+
+  <section id="panel" class="adm hidden">
+    <div class="tabs" role="tablist">
+      <button type="button" data-tab="prod" aria-selected="true">Productos</button>
+      <button type="button" data-tab="seas" aria-selected="false">Temporadas</button>
+      <button type="button" data-tab="conf" aria-selected="false">Datos de contacto</button>
+    </div>
+    <div class="msg" id="admMsg" role="status"></div>
+
+    <div data-pane="prod">
+      <form class="form hidden" id="pForm">
+        <label class="fld">Nombre<input id="fName" required></label>
+        <label class="fld">Categoría<input id="fCat" list="catList" required></label>
+        <datalist id="catList"></datalist>
+        <label class="fld full">Descripción<textarea id="fDesc" rows="2"></textarea></label>
+        <div class="fld full">Temporadas donde aparece<div class="chk" id="fSeas"></div></div>
+        <div class="fld full">Presentaciones y precios (Bs)<div id="fPrices"></div><button type="button" class="sm" id="addPrice">+ Agregar presentación</button></div>
+        <label class="fld">Foto<input id="fImg" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <div class="fld">Vista actual<img id="fPrev" alt="" style="width:80px;height:100px;object-fit:cover;background:#E6DCCB"></div>
+        <label class="fld">Orden (menor sale primero)<input id="fOrder" type="number" step="1"></label>
+        <label class="fld" style="flex-direction:row;align-items:center;gap:8px"><input id="fAvail" type="checkbox" style="width:22px;height:22px"> Disponible para pedir</label>
+        <label class="fld full">Notas internas (no se ven en el catálogo)<textarea id="fNotes" rows="2"></textarea></label>
+        <div class="full bar"><button class="big" type="submit">Guardar producto</button><button class="big alt" type="button" id="cancelP">Cancelar</button></div>
+      </form>
+      <div class="bar">
+        <button class="big" type="button" id="newP">+ Nuevo producto</button>
+        <select id="aSeason" aria-label="Filtrar por temporada"></select>
+        <input id="aSearch" placeholder="Buscar producto" aria-label="Buscar producto">
+      </div>
+      <div class="rows" id="pRows"></div>
+    </div>
+
+    <div data-pane="seas" class="hidden">
+      <form class="form hidden" id="sForm">
+        <label class="fld">Nombre de la temporada<input id="sName" required></label>
+        <label class="fld">Color<select id="sAccent"></select></label>
+        <label class="fld full">Bajada<input id="sSub"></label>
+        <label class="fld full">Condiciones (anticipación, mínimos, fecha límite)<input id="sNote"></label>
+        <label class="fld">Orden<input id="sOrder" type="number" step="1"></label>
+        <label class="fld" style="flex-direction:row;align-items:center;gap:8px"><input id="sActive" type="checkbox" style="width:22px;height:22px"> Visible en el catálogo</label>
+        <div class="full bar"><button class="big" type="submit">Guardar temporada</button><button class="big alt" type="button" id="cancelS">Cancelar</button></div>
+      </form>
+      <div class="bar"><button class="big" type="button" id="newS">+ Nueva temporada</button></div>
+      <div class="rows" id="sRows"></div>
+    </div>
+
+    <div data-pane="conf" class="hidden">
+      <form class="form" id="cForm">
+        <label class="fld">WhatsApp de pedidos (con código de país)<input id="cfWa" inputmode="tel" placeholder="59176673762"></label>
+        <label class="fld">Horarios<input id="cfHours"></label>
+        <label class="fld full">Dirección<input id="cfAddr"></label>
+        <div class="full bar"><button class="big" type="submit">Guardar</button></div>
+      </form>
+    </div>
+  </section>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
