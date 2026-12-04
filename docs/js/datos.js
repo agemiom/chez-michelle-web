@@ -20,6 +20,11 @@ export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&a
 export const money = (n) => 'Bs ' + (Number(n) || 0).toLocaleString('es-BO');
 export const safeImg = (u) => (typeof u === 'string' && (u.startsWith('img/') || u.startsWith('https://'))) ? u : '';
 
+export const photos = (p) => {
+  const list = (Array.isArray(p?.images) && p.images.length ? p.images : [p?.img]).map(safeImg).filter(Boolean);
+  return [...new Set(list)];
+};
+
 export async function loadCatalog() {
   if (!supabase) {
     const r = await fetch('data/catalogo.json');

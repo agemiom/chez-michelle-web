@@ -2,144 +2,85 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
-  <title>Chez Michelle · Administrar</title>
+  <meta name="theme-color" content="#0F1430">
+  <title>Panel · Chez Michelle</title>
   <link rel="icon" href="img/logo-azul.png">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
 </head>
-<body>
-  <header class="top" style="padding-bottom:22px">
-    <div class="toprow">
-      <img class="logo" src="img/logo-blanco.png" alt="Chez Michelle Pâtisserie">
-      <div class="topbtns">
-        <a class="pill" href="./">Ver catálogo</a>
-        <button class="pill hidden" id="logout" type="button">Salir</button>
+<body class="adm-body">
+  <!-- Acceso -->
+  <main id="gate" class="gate hidden">
+    <div class="gatebox">
+      <img src="img/logo-azul.png" alt="Chez Michelle Pâtisserie" class="gatelogo">
+      <div id="noDb" class="hidden">
+        <h1>Falta conectar la base de datos</h1>
+        <p class="hint">Completa <code>js/config.js</code> con los datos de Supabase (revisa el README).</p>
       </div>
+      <form id="loginForm" class="stack hidden" novalidate>
+        <h1>Panel de administración</h1>
+        <label class="fld">Correo<input id="lEmail" type="email" autocomplete="username" required></label>
+        <button class="btn wide" type="button" id="lLink">Enviarme un enlace de acceso</button>
+        <details class="pw">
+          <summary>Entrar con contraseña</summary>
+          <div class="stack" style="margin-top:12px">
+            <label class="fld">Contraseña<input id="lPass" type="password" autocomplete="current-password"></label>
+            <button class="btn ghost wide" type="submit">Entrar</button>
+          </div>
+        </details>
+        <p class="msg" id="lMsg" role="status"></p>
+      </form>
     </div>
-  </header>
+  </main>
 
-  <section id="noDb" class="login hidden">
-    <h1>Falta conectar Supabase</h1>
-    <p>El panel necesita la base de datos. Completá <code>js/config.js</code> con los datos de Supabase (ver README).</p>
-  </section>
-
-  <form id="loginForm" class="login hidden">
-    <h1>Administrar</h1>
-    <label class="fld">Email<input id="lEmail" type="email" autocomplete="username" required></label>
-    <label class="fld">Contraseña<input id="lPass" type="password" autocomplete="current-password"></label>
-    <button class="big" type="submit">Entrar</button>
-    <button class="big alt" type="button" id="lLink">Entrar con link a mi correo</button>
-    <div class="msg" id="lMsg" role="status"></div>
-  </form>
-
-  <section id="panel" class="adm hidden">
-    <div class="tabs" role="tablist">
-      <button type="button" data-tab="ped" aria-selected="true">Pedidos <span id="pedCount"></span></button>
-      <button type="button" data-tab="res" aria-selected="false">Reservas</button>
-      <button type="button" data-tab="mot" aria-selected="false">Motos</button>
-      <button type="button" data-tab="prod" aria-selected="false">Productos</button>
-      <button type="button" data-tab="seas" aria-selected="false">Temporadas</button>
-      <button type="button" data-tab="conf" aria-selected="false">Datos y pagos</button>
-    </div>
-    <div class="msg" id="admMsg" role="status"></div>
-
-    <div data-pane="ped">
-      <div class="bar">
-        <select id="oFilter" aria-label="Qué pedidos ver">
-          <option value="activos">Pedidos en curso</option>
-          <option value="hoy">Todos los de hoy</option>
-          <option value="todos">Todos</option>
-        </select>
-        <button class="sm" type="button" id="oReload">Actualizar</button>
-        <span class="hint" id="oAuto"></span>
+  <!-- Panel -->
+  <div id="app" class="app hidden">
+    <aside class="side" aria-label="Menú del panel">
+      <img src="img/logo-blanco.png" alt="Chez Michelle Pâtisserie" class="sidelogo">
+      <nav class="sidenav" id="sideNav"></nav>
+      <div class="sidefoot">
+        <a href="./" target="_blank" rel="noopener" class="sidelink"><span data-ic="ext"></span>Ver catálogo</a>
+        <button type="button" class="sidelink" data-logout><span data-ic="out"></span>Cerrar sesión</button>
       </div>
-      <div class="rows" id="oRows"></div>
-    </div>
+    </aside>
 
-    <div data-pane="res" class="hidden">
-      <div class="bar">
-        <select id="rvFilter" aria-label="Qué reservas ver">
-          <option value="prox">Próximas</option>
-          <option value="sol">Solicitudes de celebración</option>
-          <option value="todas">Todas</option>
-        </select>
+    <header class="mtop">
+      <img src="img/logo-blanco.png" alt="Chez Michelle Pâtisserie">
+      <span id="mTitle"></span>
+    </header>
+
+    <main class="content" id="content">
+      <div class="phead">
+        <div>
+          <h1 id="pageTitle"></h1>
+          <p class="hint" id="pageSub"></p>
+        </div>
+        <div class="pact" id="pageAct"></div>
       </div>
-      <div class="rows" id="rvRows"></div>
-      <h3 class="caps" style="margin:30px 0 10px">Turnos de brunch</h3>
-      <form class="bar" id="slForm">
-        <select id="slDay" aria-label="Día"><option value="6">Sábado</option><option value="0">Domingo</option><option value="1">Lunes</option><option value="2">Martes</option><option value="3">Miércoles</option><option value="4">Jueves</option><option value="5">Viernes</option></select>
-        <input id="slTime" type="time" required aria-label="Hora">
-        <input id="slCap" type="number" min="1" value="20" required aria-label="Personas por turno" style="width:110px">
-        <button class="sm" type="submit">+ Agregar turno</button>
-      </form>
-      <div class="rows" id="slRows"></div>
-    </div>
+      <div class="banner hidden" id="banner" role="status"></div>
+      <div id="view"></div>
+    </main>
 
-    <div data-pane="mot" class="hidden">
-      <form class="form" id="mForm">
-        <label class="fld">Nombre<input id="mName" required></label>
-        <label class="fld">WhatsApp (con 591)<input id="mPhone" inputmode="tel" placeholder="5917xxxxxxx" required></label>
-        <label class="fld">Zona<input id="mZone" placeholder="Equipetrol, Norte…"></label>
-        <div class="fld" style="justify-content:flex-end"><button class="big" type="submit">+ Agregar moto</button></div>
-      </form>
-      <p class="hint">Cuando se confirma el pago de un pedido con delivery, a todas las motos activas les llega la ubicación por WhatsApp. La primera que responde con su precio se lleva el pedido.</p>
-      <div class="rows" id="mRows"></div>
-    </div>
+    <nav class="bnav" id="bottomNav" aria-label="Menú"></nav>
+  </div>
 
-    <div data-pane="prod" class="hidden">
-      <form class="form hidden" id="pForm">
-        <label class="fld">Nombre<input id="fName" required></label>
-        <label class="fld">Categoría<input id="fCat" list="catList" required></label>
-        <datalist id="catList"></datalist>
-        <label class="fld full">Descripción<textarea id="fDesc" rows="2"></textarea></label>
-        <div class="fld full">Temporadas donde aparece<div class="chk" id="fSeas"></div></div>
-        <div class="fld full">Presentaciones y precios (Bs)<div id="fPrices"></div><button type="button" class="sm" id="addPrice">+ Agregar presentación</button></div>
-        <label class="fld">Foto<input id="fImg" type="file" accept="image/jpeg,image/png,image/webp"></label>
-        <div class="fld">Vista actual<img id="fPrev" alt="" style="width:80px;height:100px;object-fit:cover;background:#E6DCCB"></div>
-        <label class="fld">Orden (menor sale primero)<input id="fOrder" type="number" step="1"></label>
-        <label class="fld" style="flex-direction:row;align-items:center;gap:8px"><input id="fAvail" type="checkbox" style="width:22px;height:22px"> Disponible para pedir</label>
-        <label class="fld full">Notas internas (no se ven en el catálogo)<textarea id="fNotes" rows="2"></textarea></label>
-        <div class="full bar"><button class="big" type="submit">Guardar producto</button><button class="big alt" type="button" id="cancelP">Cancelar</button></div>
-      </form>
-      <div class="bar">
-        <button class="big" type="button" id="newP">+ Nuevo producto</button>
-        <select id="aSeason" aria-label="Filtrar por temporada"></select>
-        <input id="aSearch" placeholder="Buscar producto" aria-label="Buscar producto">
-      </div>
-      <div class="rows" id="pRows"></div>
-    </div>
+  <!-- Panel lateral para detalle y edición -->
+  <div class="scrim" id="scrim"></div>
+  <aside class="panel" id="panel" aria-hidden="true" aria-labelledby="panelTitle">
+    <div class="panelh"><h2 id="panelTitle"></h2><button type="button" class="x" id="panelX" aria-label="Cerrar">×</button></div>
+    <div class="panelb" id="panelBody"></div>
+    <div class="panelf" id="panelFoot"></div>
+  </aside>
 
-    <div data-pane="seas" class="hidden">
-      <form class="form hidden" id="sForm">
-        <label class="fld">Nombre de la temporada<input id="sName" required></label>
-        <label class="fld">Color<select id="sAccent"></select></label>
-        <label class="fld full">Bajada<input id="sSub"></label>
-        <label class="fld full">Condiciones (anticipación, mínimos, fecha límite)<input id="sNote"></label>
-        <label class="fld">Orden<input id="sOrder" type="number" step="1"></label>
-        <label class="fld" style="flex-direction:row;align-items:center;gap:8px"><input id="sActive" type="checkbox" style="width:22px;height:22px"> Visible en el catálogo</label>
-        <div class="full bar"><button class="big" type="submit">Guardar temporada</button><button class="big alt" type="button" id="cancelS">Cancelar</button></div>
-      </form>
-      <div class="bar"><button class="big" type="button" id="newS">+ Nueva temporada</button></div>
-      <div class="rows" id="sRows"></div>
-    </div>
+  <!-- Menú "Más" en celular -->
+  <dialog class="more" id="moreMenu" aria-label="Más opciones">
+    <div class="morelist" id="moreList"></div>
+  </dialog>
 
-    <div data-pane="conf" class="hidden">
-      <form class="form" id="cForm">
-        <label class="fld">WhatsApp de pedidos (con código de país)<input id="cfWa" inputmode="tel" placeholder="59176673762"></label>
-        <label class="fld">Horarios<input id="cfHours"></label>
-        <label class="fld full">Dirección<input id="cfAddr"></label>
-        <label class="fld full">Dirección de retiro (pick up)<input id="cfPick"></label>
-        <label class="fld">QR de cobro del banco<input id="cfQr" type="file" accept="image/*"></label>
-        <div class="fld">Vista<img id="cfQrPrev" alt="" style="width:120px;height:120px;object-fit:contain;background:#fff"></div>
-        <label class="fld">Texto bajo el QR (banco y titular)<input id="cfBank" placeholder="BNB · Michelle Levy"></label>
-        <label class="fld">El delivery se paga<select id="cfDelPay"><option value="moto">Al motoquero, al recibir</option><option value="qr">Con un segundo QR, antes de salir</option></select></label>
-        <div class="full bar"><button class="big" type="submit">Guardar</button></div>
-      </form>
-    </div>
-  </section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script type="module" src="js/admin.js"></script>
-  <script type="module" src="js/admin-ops.js"></script>
 </body>
 </html>

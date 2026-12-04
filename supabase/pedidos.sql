@@ -244,3 +244,7 @@ create or replace function private.touch() returns trigger language plpgsql set 
 begin new.updated_at := now(); return new; end $$;
 drop trigger if exists orders_touch on public.orders;
 create trigger orders_touch before update on public.orders for each row execute function private.touch();
+
+-- Varias fotos por producto (la primera es la portada; img queda como copia de la portada)
+alter table public.products add column if not exists images text[] default '{}';
+update public.products set images = array[img] where coalesce(img,'') <> '' and (images is null or cardinality(images) = 0);

@@ -8,14 +8,14 @@ const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezon
 $('rDate').min = today.toISOString().slice(0, 10);
 
 async function init() {
-  if (!supabase) { $('rMsg').textContent = 'Las reservas todavía no están activas. Escribinos por WhatsApp.'; return; }
+  if (!supabase) { $('rMsg').textContent = 'Las reservas todavía no están activas. Escríbenos por WhatsApp.'; return; }
   const [s, c] = await Promise.all([
     supabase.from('brunch_slots').select('weekday,time').eq('active', true),
     supabase.from('settings').select('wa').eq('id', 'site').maybeSingle(),
   ]);
   wa = String(c.data?.wa || '').replace(/\D/g, '');
   weekdays = [...new Set((s.data || []).map((x) => x.weekday))].sort();
-  $('rDays').textContent = weekdays.length ? 'Brunch los ' + weekdays.map((d) => DAYS[d]).join(' y ') + '.' : 'Por ahora no hay turnos de brunch abiertos.';
+  $('rDays').textContent = weekdays.length ? 'Servimos brunch los ' + weekdays.map((d) => DAYS[d]).join(' y ') + '.' : 'Por ahora no hay horarios de brunch disponibles.';
 }
 
 function setKind(k) {
@@ -23,10 +23,10 @@ function setKind(k) {
   document.querySelectorAll('#kinds button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.k === k)));
   $('brunchBox').classList.toggle('hidden', k !== 'brunch');
   $('celeBox').classList.toggle('hidden', k !== 'celebracion');
-  $('rTitle').textContent = k === 'brunch' ? 'Reservá tu brunch' : 'Celebrá con nosotros';
-  $('rSub').textContent = k === 'brunch' ? 'Elegí el día y el turno. La reserva queda confirmada al instante.'
-    : 'Contanos qué querés celebrar. Michelle te escribe para armar la propuesta y confirmar.';
-  $('noteLbl').firstChild.textContent = k === 'brunch' ? 'Algo que debamos saber (alergias, silla de bebé…)' : 'Contanos tu idea (torta, mesa dulce, decoración, menú…)';
+  $('rTitle').textContent = k === 'brunch' ? 'Reserva tu brunch' : 'Celebra con nosotros';
+  $('rSub').textContent = k === 'brunch' ? 'Elige el día y el horario. Tu reserva queda confirmada al instante.'
+    : 'Cuéntanos qué quieres celebrar. Michelle te escribe para preparar una propuesta y confirmar.';
+  $('noteLbl').firstChild.textContent = k === 'brunch' ? 'Algo que debamos saber (alergias, silla de bebé…)' : 'Cuéntanos tu idea (torta, mesa dulce, decoración, menú…)';
   $('rBtn').textContent = k === 'brunch' ? 'Reservar' : 'Enviar solicitud';
   $('rMsg').textContent = '';
   if (k === 'brunch') loadSlots();
@@ -35,13 +35,13 @@ function setKind(k) {
 async function loadSlots() {
   const d = $('rDate').value;
   slot = null;
-  if (!d) { $('rSlots').innerHTML = '<p class="hint">Elegí un día para ver los turnos.</p>'; return; }
+  if (!d) { $('rSlots').innerHTML = '<p class="hint">Elige un día para ver los horarios disponibles.</p>'; return; }
   const { data, error } = await supabase.rpc('brunch_availability', { p_date: d });
-  if (error) { $('rSlots').innerHTML = '<p class="hint">No pudimos cargar los turnos.</p>'; return; }
+  if (error) { $('rSlots').innerHTML = '<p class="hint">No pudimos cargar los horarios.</p>'; return; }
   const ppl = Number($('rPeople').value) || 1;
   $('rSlots').innerHTML = (data || []).length ? data.map((s) => {
     const left = s.capacity - s.taken;
-    return `<button type="button" data-t="${esc(s.slot_time)}" aria-pressed="false" ${left < ppl ? 'disabled' : ''}>${esc(s.slot_time)}<small>${left > 0 ? `quedan ${left}` : 'completo'}</small></button>`;
+    return `<button type="button" data-t="${esc(s.slot_time)}" aria-pressed="false" ${left < ppl ? 'disabled' : ''}>${esc(s.slot_time)}<small>${left > 0 ? `${left} lugares` : 'Lleno'}</small></button>`;
   }).join('') : '<p class="hint">Ese día no hay brunch. ' + esc($('rDays').textContent) + '</p>';
 }
 
@@ -58,11 +58,11 @@ $('rSlots').addEventListener('click', (e) => {
 $('rForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const err = (t) => { $('rMsg').textContent = t; };
-  if (!$('rDate').value) return err('Elegí el día.');
-  if (kind === 'brunch' && !slot) return err('Elegí un turno.');
-  if ($('rName').value.trim().length < 2) return err('Escribí tu nombre.');
+  if (!$('rDate').value) return err('Elige el día.');
+  if (kind === 'brunch' && !slot) return err('Elige un horario.');
+  if ($('rName').value.trim().length < 2) return err('Escribe tu nombre.');
   const phone = $('rPhone').value.replace(/\D/g, '');
-  if (phone.length < 7) return err('Escribí tu número de WhatsApp.');
+  if (phone.length < 7) return err('Escribe tu número de WhatsApp.');
   err('');
   $('rBtn').disabled = true;
   const { data, error } = await supabase.rpc('create_reservation', { p: {
@@ -71,14 +71,14 @@ $('rForm').addEventListener('submit', async (e) => {
     occasion: kind === 'celebracion' ? $('rOcc').value : '', note: $('rNote').value.trim(),
   } });
   $('rBtn').disabled = false;
-  if (error) { err(error.message.includes('lugares') ? 'Ese turno se llenó recién. Elegí otro.' : 'No pudimos guardar la reserva. Probá de nuevo.'); loadSlots(); return; }
+  if (error) { err(error.message.includes('lugares') ? 'Ese horario se acaba de llenar. Elige otro.' : 'No pudimos guardar tu reserva. Inténtalo de nuevo.'); loadSlots(); return; }
   const when = `${$('rDate').value}${kind === 'brunch' ? ' · ' + slot : $('rTime').value ? ' · ' + $('rTime').value : ''}`;
   $('dCode').textContent = 'Reserva ' + data.code;
   $('dTitle').textContent = data.status === 'confirmada' ? '¡Tu brunch está reservado!' : '¡Recibimos tu solicitud!';
   $('dText').textContent = data.status === 'confirmada'
     ? `Te esperamos el ${when} · ${$('rPeople').value} personas.`
     : `${$('rOcc').value} el ${when} · ${$('rPeople').value} personas. Michelle te escribe por WhatsApp para armar la propuesta.`;
-  $('dWa').href = wa ? `https://wa.me/${wa}?text=${encodeURIComponent(`Hola Chez Michelle, hice la reserva ${data.code} para el ${when}.`)}` : '#';
+  $('dWa').href = wa ? `https://wa.me/${wa}?text=${encodeURIComponent(`Hola, Chez Michelle. Hice la reserva ${data.code} para el ${when}.`)}` : '#';
   $('rForm').classList.add('hidden');
   $('rDone').classList.remove('hidden');
 });

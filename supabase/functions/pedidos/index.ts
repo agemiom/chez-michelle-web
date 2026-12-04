@@ -68,10 +68,10 @@ async function markPaid(orderId: string, ref: string) {
   const s = await settings();
   const sent: Sent[] = [];
   if (o.mode === "delivery") {
-    sent.push(await send(o.phone, `Hola ${first(o.customer_name)}, recibimos tu pago del pedido ${o.code} ✅\nEstamos cotizando tu delivery y en unos minutos te pasamos el costo.\nSeguí tu pedido acá: ${orderLink(o)}`, o.id));
+    sent.push(await send(o.phone, `Hola ${first(o.customer_name)}, recibimos tu pago del pedido ${o.code} ✅\nEstamos cotizando tu delivery y en unos minutos te enviamos el costo.\nSigue tu pedido aquí: ${orderLink(o)}`, o.id));
     sent.push(...(await dispatch(o, s)));
   } else {
-    sent.push(await send(o.phone, `Hola ${first(o.customer_name)}, recibimos tu pago del pedido ${o.code} ✅\nTe esperamos para retirarlo${o.wanted_date ? " el " + o.wanted_date : ""}${o.wanted_time ? " a las " + o.wanted_time : ""}${s.pickup_addr ? " en " + s.pickup_addr : ""}.\nSeguí tu pedido acá: ${orderLink(o)}`, o.id));
+    sent.push(await send(o.phone, `Hola ${first(o.customer_name)}, recibimos tu pago del pedido ${o.code} ✅\nTe esperamos para que lo recojas${o.wanted_date ? " el " + o.wanted_date : ""}${o.wanted_time ? " a las " + o.wanted_time : ""}${s.pickup_addr ? " en " + s.pickup_addr : ""}.\nSigue tu pedido aquí: ${orderLink(o)}`, o.id));
   }
   return { already: false, sent };
 }
@@ -81,12 +81,12 @@ async function dispatch(o: any, s: any): Promise<Sent[]> {
   await db.from("orders").update({ status: "cotizando_envio" }).eq("id", o.id);
   const lines = [
     `🛵 Chez Michelle · Pedido ${o.code}`,
-    s.pickup_addr ? `Retiro: ${s.pickup_addr}` : "",
+    s.pickup_addr ? `Recoger en: ${s.pickup_addr}` : "",
     `Entrega: ${o.address || "ver ubicación"}${o.ref ? " (" + o.ref + ")" : ""}`,
     mapLink(o) ? `Ubicación: ${mapLink(o)}` : "",
     o.wanted_date ? `Para: ${o.wanted_date}${o.wanted_time ? " " + o.wanted_time : ""}` : "",
     "",
-    "Respondé solo con tu precio en Bs (ejemplo: 25). El primero que cotiza se lleva el pedido.",
+    "Responde solo con tu precio en Bs (ejemplo: 25). El primero que responda se queda con el pedido.",
   ].filter((l, i, a) => l !== "" || a[i - 1] !== "");
   const out: Sent[] = [];
   for (const r of riders ?? []) out.push(await send(r.phone, lines.join("\n"), o.id));
@@ -103,16 +103,16 @@ async function choose(orderId: string, riderId: string, amount: number) {
   const s = await settings();
   const { data: rider } = await db.from("riders").select("*").eq("id", riderId).single();
   const pay = s.delivery_pay === "qr"
-    ? `Para despachar, pagá el delivery con el QR que aparece en tu pedido: ${orderLink(o)}`
-    : `El delivery se lo pagás a ${first(rider?.name)} cuando te entregue. Seguí tu pedido: ${orderLink(o)}`;
+    ? `Para enviarlo, paga el delivery con el QR que aparece en tu pedido: ${orderLink(o)}`
+    : `El delivery se lo pagas a ${first(rider?.name)} cuando te entregue. Sigue tu pedido aquí: ${orderLink(o)}`;
   const sent: Sent[] = [];
   sent.push(await send(o.phone, `Hola ${first(o.customer_name)} 🤍 Tu delivery del pedido ${o.code} cuesta ${bs(amount)}.\n${pay}`, o.id));
-  if (rider) sent.push(await send(rider.phone, `✅ El pedido ${o.code} es tuyo por ${bs(amount)}. Pasá a retirarlo${s.pickup_addr ? " en " + s.pickup_addr : ""}. Entrega: ${o.address}${mapLink(o) ? " · " + mapLink(o) : ""}`, o.id));
+  if (rider) sent.push(await send(rider.phone, `✅ El pedido ${o.code} es tuyo por ${bs(amount)}. Pasa a recogerlo${s.pickup_addr ? " en " + s.pickup_addr : ""}. Entrega: ${o.address}${mapLink(o) ? " · " + mapLink(o) : ""}`, o.id));
   const { data: others } = await db.from("wa_messages").select("phone").eq("order_id", orderId).eq("direction", "out");
   const notified = new Set((others ?? []).map((m) => m.phone));
   const { data: riders } = await db.from("riders").select("phone").eq("active", true);
   for (const r of riders ?? []) {
-    if (r.phone !== rider?.phone && notified.has(digits(r.phone))) sent.push(await send(r.phone, `Gracias 🙌 el pedido ${o.code} ya fue tomado.`, o.id));
+    if (r.phone !== rider?.phone && notified.has(digits(r.phone))) sent.push(await send(r.phone, `Gracias 🙌 el pedido ${o.code} ya fue asignado.`, o.id));
   }
   return { taken: false, sent };
 }
@@ -153,7 +153,7 @@ async function onIncoming(from: string, text: string) {
       if (amount > 0 && amount < 1000) {
         await db.from("rider_quotes").upsert({ order_id: orderId, rider_id: rider.id, amount }, { onConflict: "order_id,rider_id" });
         const r = await choose(orderId, rider.id, amount);
-        if (r.taken) await send(phone, "Gracias 🙌 ese pedido ya fue tomado.", orderId);
+        if (r.taken) await send(phone, "Gracias 🙌 ese pedido ya fue asignado.", orderId);
       }
     }
     return;
@@ -221,14 +221,15 @@ async function adminAction(b: any) {
       await db.from("orders").update({ delivery_paid: true }).eq("id", o.id);
       return { sent: [await send(o.phone, `Recibimos el pago del delivery del pedido ${o.code} ✅ Ya sale para tu casa.`, o.id)] };
     }
+    case "ping": return { ok: true };
     case "estado": {
       if (!o) return { error: "pedido no encontrado" };
       const msgs: Record<string, string> = {
-        listo: `Tu pedido ${o.code} está listo para retirar 🤍`,
+        listo: `Tu pedido ${o.code} está listo para que lo recojas 🤍`,
         en_camino: `Tu pedido ${o.code} ya va en camino 🛵`,
         entregado: `¡Gracias por elegir Chez Michelle! Que lo disfrutes 🤍`,
         retirado: `¡Gracias por elegir Chez Michelle! Que lo disfrutes 🤍`,
-        cancelado: `Tu pedido ${o.code} fue cancelado. Escribinos si tenés dudas.`,
+        cancelado: `Tu pedido ${o.code} fue cancelado. Escríbenos si tienes alguna duda.`,
       };
       if (!(b.status in msgs)) return { error: "estado inválido" };
       await db.from("orders").update({ status: b.status }).eq("id", o.id);
