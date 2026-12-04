@@ -1,8 +1,9 @@
 /* Chez Michelle · Pâtisserie
    Azul noche del logo, crema de los catálogos, rosa empolvado de galletas y menta de las cajas de Navidad.
-   Títulos en Antonio, condensada y fina como "CHEZ MICHELLE" del logo, siempre en mayúsculas.
+   Títulos grandes en itálica tipo Times (Tinos, la versión libre de Times New Roman).
+   Nombres de producto y números en Antonio, como "CHEZ MICHELLE" del logo, en mayúsculas.
    Textos en Montserrat, como "PÂTISSERIE". */
-@import url('https://fonts.googleapis.com/css2?family=Antonio:wght@200..500&family=Montserrat:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Antonio:wght@200..500&family=Montserrat:wght@400;500;600;700&family=Tinos:ital,wght@1,400;1,700&display=swap');
 
 :root {
   --navy: #0F1430;
@@ -20,6 +21,7 @@
   --r: 10px;
   --display: 'Antonio', 'Oswald', 'Arial Narrow', sans-serif;
   --sans: 'Montserrat', system-ui, sans-serif;
+  --serif: 'Tinos', 'Times New Roman', Times, serif;
 }
 * { box-sizing: border-box; min-width: 0; }
 html { -webkit-text-size-adjust: 100%; }
@@ -32,7 +34,7 @@ button { cursor: pointer; }
 .hidden { display: none !important; }
 .caps { text-transform: uppercase; letter-spacing: .2em; font-size: 11px; font-weight: 600; color: var(--soft); }
 .wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding-inline: var(--pad); }
-.serif { font-family: var(--display); font-style: normal; font-weight: 300; text-transform: uppercase; letter-spacing: .05em; }
+.serif { font-family: var(--serif); font-style: italic; font-weight: 400; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
 /* Botones */
@@ -64,7 +66,7 @@ button { cursor: pointer; }
 
 /* Portada de colección */
 .hero { background: var(--accent); color: var(--accent-ink); padding: clamp(28px, 5vw, 56px) 0; transition: background .3s; }
-.hero h1 { margin: 0; font-family: var(--display); font-style: normal; font-weight: 300; text-transform: uppercase; letter-spacing: .05em; font-size: clamp(34px, 5.6vw, 64px); line-height: 1.02; letter-spacing: .06em; text-wrap: balance; }
+.hero h1 { letter-spacing: 0; margin: 0; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(34px, 5.6vw, 64px); line-height: 1.02; text-wrap: balance; }
 .hero p { margin: 14px 0 0; max-width: 62ch; font-size: 17px; opacity: .9; }
 .hero .note { margin-top: 16px; display: inline-block; border: 1px solid currentColor; border-radius: 999px; padding: 6px 16px; font-size: 14px; }
 
@@ -171,7 +173,7 @@ button { cursor: pointer; }
 .drawer { position: fixed; inset: 0 0 0 auto; width: min(460px, 100%); background: var(--paper); box-shadow: -12px 0 40px rgba(0, 0, 0, .2); transform: translateX(105%); transition: transform .25s ease; z-index: 20; display: flex; flex-direction: column; }
 .drawer.open { transform: none; }
 .dh { background: var(--navy); color: #F4EEE4; padding: 14px 16px 14px 22px; display: flex; justify-content: space-between; align-items: center; }
-.dh h2 { margin: 0; font-family: var(--display); font-style: normal; font-weight: 300; text-transform: uppercase; letter-spacing: .05em; font-size: 26px; }
+.dh h2 { letter-spacing: 0; margin: 0; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 26px; }
 .x { background: transparent; border: 0; color: inherit; font-size: 28px; width: 44px; height: 44px; }
 .db { padding: 18px 22px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 18px; }
 .db > * { flex-shrink: 0; }
@@ -205,7 +207,7 @@ button { cursor: pointer; }
 /* Páginas de pedido y reservas */
 .page { max-width: 720px; margin: 0 auto; padding: 28px var(--pad) 60px; display: flex; flex-direction: column; gap: 16px; }
 .box { background: var(--paper); padding: clamp(18px, 3vw, 26px); display: flex; flex-direction: column; gap: 12px; border-radius: 6px; }
-.box h2 { margin: 0; font-family: var(--display); font-style: normal; font-weight: 300; text-transform: uppercase; letter-spacing: .05em; font-size: 26px; line-height: 1.15; }
+.box h2 { letter-spacing: 0; margin: 0; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 26px; line-height: 1.15; }
 .box p { margin: 0; }
 .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .steps li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; padding: 7px 0; color: var(--soft); }
@@ -243,14 +245,14 @@ button { cursor: pointer; }
 @media (max-width: 420px) { .logo { height: 40px; } .pill { min-height: 40px; padding: 0 12px; font-size: 14px; } }
 
 /* Recetario y cursos */
-.serifh { margin: 0; font-family: var(--display); font-style: normal; font-weight: 300; text-transform: uppercase; letter-spacing: .05em; font-size: clamp(26px, 3.4vw, 34px); line-height: 1.12; }
+.serifh { letter-spacing: 0; margin: 0; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(26px, 3.4vw, 34px); line-height: 1.12; }
 .blog { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: clamp(16px, 2.4vw, 28px); padding: 18px 0 64px; }
 .post-card { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; background: var(--paper); border-radius: 4px; overflow: hidden; transition: transform .2s, box-shadow .2s; }
 .post-card:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(15, 20, 48, .12); }
 .post-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .post-card .ph { aspect-ratio: 4 / 3; }
 .post-card .pb { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-.post-card h3 { margin: 0; font-family: var(--display); font-style: normal; font-weight: 300; text-transform: uppercase; letter-spacing: .05em; font-size: 24px; line-height: 1.15; }
+.post-card h3 { letter-spacing: 0; margin: 0; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 24px; line-height: 1.15; }
 .post-card p { margin: 0; color: var(--soft); font-size: 15px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .post-card .meta { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--soft); }
 .flag { display: inline-flex; align-items: center; font-size: 12px; letter-spacing: .06em; padding: 3px 10px; border-radius: 999px; background: #fff; color: var(--ink); border: 1px solid var(--line); }
@@ -260,7 +262,7 @@ button { cursor: pointer; }
 .post { max-width: 860px; padding-top: 24px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 20px; }
 .back { align-self: flex-start; color: var(--ink); text-decoration: none; font-size: 14px; display: inline-flex; gap: 6px; padding: 8px 0; }
 .back:hover { text-decoration: underline; }
-.post h1 { margin: 0; font-family: var(--display); font-style: normal; font-weight: 300; text-transform: uppercase; letter-spacing: .05em; font-size: clamp(34px, 5.4vw, 58px); line-height: 1.05; letter-spacing: -.01em; text-wrap: balance; }
+.post h1 { letter-spacing: 0; margin: 0; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(34px, 5.4vw, 58px); line-height: 1.05; text-wrap: balance; }
 .post .lede { font-size: 19px; line-height: 1.55; color: var(--ink); margin: 0; max-width: 62ch; }
 .facts { display: flex; flex-wrap: wrap; gap: 10px 28px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 14px 0; }
 .facts div { display: flex; flex-direction: column; font-size: 15px; }
@@ -271,7 +273,7 @@ button { cursor: pointer; }
 .thumbs button[aria-current="true"] { border-color: var(--navy); }
 .thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .recipe { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(20px, 4vw, 48px); align-items: start; }
-.recipe h2 { margin: 0 0 12px; font-family: var(--display); font-style: normal; font-weight: 300; text-transform: uppercase; letter-spacing: .05em; font-size: 28px; }
+.recipe h2 { letter-spacing: 0; margin: 0 0 12px; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 28px; }
 .ingr { background: var(--paper); padding: 22px; border-radius: 4px; position: sticky; top: 140px; }
 .ingr h3 { margin: 14px 0 6px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); font-weight: 500; }
 .ingr ul { margin: 0; padding: 0; list-style: none; }
@@ -285,7 +287,7 @@ button { cursor: pointer; }
 @media (max-width: 760px) { .recipe { grid-template-columns: 1fr; } .ingr { position: static; } }
 
 .locked { background: var(--navy); color: #F4EEE4; padding: clamp(22px, 4vw, 36px); border-radius: 6px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
-.locked h2 { margin: 0; font-family: var(--display); font-style: normal; font-weight: 300; text-transform: uppercase; letter-spacing: .05em; font-size: 30px; }
+.locked h2 { letter-spacing: 0; margin: 0; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 30px; }
 .locked p { margin: 0; color: #D8D2C6; max-width: 56ch; }
 .locked .btn { background: #F4EEE4; color: var(--navy); }
 .locked .price { font-size: 28px; font-weight: 500; }
