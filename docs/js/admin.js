@@ -16,11 +16,22 @@ async function start() {
 
 $('loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
+  if (!$('lPass').value) { $('lMsg').textContent = 'Escribí tu contraseña o tocá “Entrar con link a mi correo”.'; return; }
   $('lMsg').textContent = 'Entrando…';
   const { error } = await supabase.auth.signInWithPassword({ email: $('lEmail').value.trim(), password: $('lPass').value });
   if (error) { $('lMsg').textContent = 'Email o contraseña incorrectos.'; return; }
   $('loginForm').classList.add('hidden');
   showPanel();
+});
+$('lLink').addEventListener('click', async () => {
+  const email = $('lEmail').value.trim();
+  if (!email) { $('lMsg').textContent = 'Escribí tu email primero.'; return; }
+  $('lMsg').textContent = 'Enviando…';
+  const { error } = await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } });
+  $('lMsg').textContent = error ? 'No pudimos enviar el link. ¿Ese email tiene acceso al panel?' : 'Te mandamos un link a tu correo. Abrilo en este mismo dispositivo para entrar.';
+});
+supabase?.auth.onAuthStateChange((ev, session) => {
+  if (ev === 'SIGNED_IN' && session && $('panel').classList.contains('hidden')) { $('loginForm').classList.add('hidden'); showPanel(); }
 });
 $('logout').addEventListener('click', async () => { await supabase.auth.signOut(); location.reload(); });
 
