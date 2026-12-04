@@ -9,14 +9,20 @@
   <link rel="icon" href="img/logo-azul.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-page="catalogo">
   <header class="top">
     <div class="wrap toprow">
       <a href="./" class="brand"><img class="logo" src="img/logo-blanco.png" alt="Chez Michelle Pâtisserie"></a>
-      <nav class="topbtns" aria-label="Accesos">
-        <a class="pill" href="reservas.html">Reservas</a>
-        <button class="pill solid" id="cartBtn" type="button">Mi pedido <span class="count" id="cartCount">0</span></button>
+      <nav class="mainnav" aria-label="Secciones">
+        <a href="./" data-nav="catalogo">Catálogo</a>
+        <a href="recetas.html" data-nav="recetas">Recetas</a>
+        <a href="cursos.html" data-nav="cursos">Cursos y talleres</a>
+        <a href="reservas.html" data-nav="reservas">Reservas</a>
       </nav>
+      <div class="topbtns">
+        <button class="pill solid" id="cartBtn" type="button">Mi pedido <span class="count" id="cartCount">0</span></button>
+        <button class="pill menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-label="Abrir menú">Menú</button>
+      </div>
     </div>
     <div class="wrap">
       <nav class="seasons" id="seasonTabs" role="tablist" aria-label="Colecciones"></nav>
@@ -53,6 +59,8 @@
         <p id="footHours"></p>
       </div>
       <div class="footlinks">
+        <a href="recetas.html">Recetario</a>
+        <a href="cursos.html">Cursos y talleres</a>
         <a href="reservas.html">Reserva tu brunch o celebración</a>
         <a id="footWa" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
       </div>
@@ -128,6 +136,7 @@
   <div class="scrim" id="scrim"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script type="module" src="js/nav.js"></script>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

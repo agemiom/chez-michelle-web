@@ -38,3 +38,19 @@ export async function loadCatalog() {
   if (s.error || p.error) throw s.error || p.error;
   return { seasons: s.data, products: p.data, settings: c.data || {} };
 }
+
+// Convierte un enlace de YouTube, Vimeo o Google Drive en uno que se puede ver dentro de la página
+export function videoEmbed(url) {
+  const u = String(url || '').trim();
+  let m = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
+  if (m) return `https://www.youtube-nocookie.com/embed/${m[1]}?rel=0`;
+  m = u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/);
+  if (m) return `https://player.vimeo.com/video/${m[1]}${m[2] ? '?h=' + m[2] : ''}`;
+  m = u.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+  if (m) return `https://drive.google.com/file/d/${m[1]}/preview`;
+  return '';
+}
+export const fmtDate = (iso, opts = { weekday: 'long', day: 'numeric', month: 'long' }) => {
+  const s = new Date(iso).toLocaleDateString('es-BO', opts); return s.charAt(0).toUpperCase() + s.slice(1);
+};
+export const fmtHour = (iso) => new Date(iso).toLocaleTimeString('es-BO', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });

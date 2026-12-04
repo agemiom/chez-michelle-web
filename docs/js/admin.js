@@ -2,7 +2,7 @@
 import { supabase, ACCENTS, esc, money, safeImg, photos } from './datos.js';
 
 const $ = (id) => document.getElementById(id);
-const S = { seasons: [], products: [], notes: {}, settings: {}, orders: [], riders: [], quotes: [], msgs: [], res: [], slots: [], auto: null, outbox: {}, user: null };
+const S = { recipes: [], rcontent: {}, courses: [], lessons: [], enr: [], seasons: [], products: [], notes: {}, settings: {}, orders: [], riders: [], quotes: [], msgs: [], res: [], slots: [], auto: null, outbox: {}, user: null };
 const V = { page: 'inicio', oFilter: 'curso', rFilter: 'prox', pSearch: '', pSeason: '', pState: '' };
 
 // ───────── Íconos ─────────
@@ -17,6 +17,9 @@ const P = {
   more: '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
   ext: '<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
   out: '<path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4"/><path d="M10 17l-5-5 5-5M5 12h11"/>',
+  book: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/>',
+  play: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>',
+  ticket: '<path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2.5"/>',
 };
 const ic = (n) => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n] || ''}</svg>`;
 document.querySelectorAll('[data-ic]').forEach((el) => { el.outerHTML = ic(el.dataset.ic); });
@@ -26,6 +29,9 @@ const PAGES = [
   { id: 'pedidos', t: 'Pedidos', ic: 'bag' },
   { id: 'reservas', t: 'Reservas', ic: 'cal' },
   { id: 'productos', t: 'Productos', ic: 'cake' },
+  { id: 'recetas', t: 'Recetas', ic: 'book' },
+  { id: 'cursos', t: 'Cursos y talleres', ic: 'play' },
+  { id: 'inscripciones', t: 'Inscripciones', ic: 'ticket' },
   { id: 'colecciones', t: 'Colecciones', ic: 'layers' },
   { id: 'repartidores', t: 'Repartidores', ic: 'bike' },
   { id: 'ajustes', t: 'Ajustes', ic: 'gear' },
@@ -141,7 +147,18 @@ async function loadAll() {
   ]);
   S.seasons = s.data || []; S.products = p.data || []; S.settings = c.data || {}; S.riders = r.data || []; S.slots = sl.data || [];
   S.notes = Object.fromEntries((n.data || []).map((x) => [x.product_id, x.notes]));
-  await Promise.all([loadOrders(), loadRes(since)]);
+  await Promise.all([loadOrders(), loadRes(since), loadLearn()]);
+}
+async function loadLearn() {
+  const [r, rc, c, l, e] = await Promise.all([
+    supabase.from('recipes').select('*').order('created_at', { ascending: false }),
+    supabase.from('recipe_content').select('*'),
+    supabase.from('courses').select('*').order('created_at', { ascending: false }),
+    supabase.from('course_lessons').select('*').order('sort'),
+    supabase.from('enrollments').select('*').order('created_at', { ascending: false }).limit(500),
+  ]);
+  S.recipes = r.data || []; S.courses = c.data || []; S.lessons = l.data || []; S.enr = e.data || [];
+  S.rcontent = Object.fromEntries((rc.data || []).map((x) => [x.recipe_id, x]));
 }
 async function loadOrders() {
   const since = new Date(Date.now() - 45 * 864e5).toISOString();
@@ -163,9 +180,9 @@ async function loadRes(since) {
 async function refreshLive() {
   if (document.hidden) return;
   const busy = $('panel').classList.contains('open') && $('panel').contains(document.activeElement) && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);
-  await Promise.all([loadOrders(), loadRes()]);
+  await Promise.all([loadOrders(), loadRes(), supabase.from('enrollments').select('*').order('created_at', { ascending: false }).limit(500).then(({ data }) => { if (data) S.enr = data; })]);
   drawNav();
-  if (['inicio', 'pedidos', 'reservas'].includes(V.page) && !$('panel').classList.contains('open')) render();
+  if (['inicio', 'pedidos', 'reservas', 'inscripciones'].includes(V.page) && !$('panel').classList.contains('open')) render();
   if (!busy && panelState.kind === 'order') openOrder(panelState.id, true);
 }
 async function fn(body) {
@@ -182,18 +199,20 @@ async function fn(body) {
 const counts = () => ({
   pedidos: S.orders.filter((o) => ['esperando_pago', 'pagado', 'cotizando_envio', 'envio_cotizado', 'listo'].includes(o.status)).length,
   reservas: S.res.filter((r) => r.status === 'solicitud').length,
+  inscripciones: S.enr.filter((e) => e.status === 'esperando_pago').length,
 });
+const MORE = ['recetas', 'cursos', 'inscripciones', 'colecciones', 'repartidores', 'ajustes'];
 function drawNav() {
   const n = counts();
   const b = (k) => n[k] ? `<span class="badge-n">${n[k]}</span>` : '';
   $('sideNav').innerHTML = PAGES.map((p) => `<a href="#${p.id}" ${V.page === p.id ? 'aria-current="page"' : ''}>${ic(p.ic)}${esc(p.t)}${b(p.id)}</a>`).join('');
   const bottom = ['inicio', 'pedidos', 'reservas', 'productos'];
   $('bottomNav').innerHTML = bottom.map((id) => { const p = PAGES.find((x) => x.id === id); return `<a href="#${id}" ${V.page === id ? 'aria-current="page"' : ''}>${ic(p.ic)}${esc(p.t)}${b(id)}</a>`; }).join('')
-    + `<button type="button" id="moreBtn" ${['colecciones', 'repartidores', 'ajustes'].includes(V.page) ? 'aria-current="page"' : ''}>${ic('more')}Más</button>`;
+    + `<button type="button" id="moreBtn" ${MORE.includes(V.page) ? 'aria-current="page"' : ''}>${ic('more')}Más${n.inscripciones ? `<span class="badge-n">${n.inscripciones}</span>` : ''}</button>`;
+  $('moreList').innerHTML = MORE.map((id) => { const p = PAGES.find((x) => x.id === id); return `<a href="#${id}">${ic(p.ic)}${esc(p.t)}${b(id)}</a>`; }).join('')
+    + `<a href="./" target="_blank" rel="noopener">${ic('ext')}Ver catálogo</a><button type="button" data-logout>${ic('out')}Cerrar sesión</button>`;
   $('moreBtn').onclick = () => $('moreMenu').showModal();
 }
-$('moreList').innerHTML = ['colecciones', 'repartidores', 'ajustes'].map((id) => { const p = PAGES.find((x) => x.id === id); return `<a href="#${id}">${ic(p.ic)}${esc(p.t)}</a>`; }).join('')
-  + `<a href="./" target="_blank" rel="noopener">${ic('ext')}Ver catálogo</a><button type="button" data-logout>${ic('out')}Cerrar sesión</button>`;
 $('moreMenu').addEventListener('click', (e) => { if (e.target === $('moreMenu') || e.target.closest('a')) $('moreMenu').close(); });
 
 function route() {
@@ -213,7 +232,7 @@ function head(title, sub = '', act = '') {
 function render() {
   drawNav();
   $('banner').classList.add('hidden');
-  ({ inicio: pInicio, pedidos: pPedidos, reservas: pReservas, productos: pProductos, colecciones: pColecciones, repartidores: pRepartidores, ajustes: pAjustes })[V.page]();
+  ({ inicio: pInicio, pedidos: pPedidos, reservas: pReservas, productos: pProductos, recetas: pRecetas, cursos: pCursos, inscripciones: pInscripciones, colecciones: pColecciones, repartidores: pRepartidores, ajustes: pAjustes })[V.page]();
 }
 
 // ───────── Inicio ─────────
@@ -224,7 +243,7 @@ function pInicio() {
   const t = todayStr();
   const valid = S.orders.filter((o) => o.status !== 'cancelado');
   const paid = valid.filter((o) => o.paid_at);
-  const salesDay = (k) => paid.filter((o) => dayKey(o.paid_at) === k).reduce((a, o) => a + Number(o.subtotal), 0);
+  const salesDay = (k) => paid.filter((o) => dayKey(o.paid_at) === k).reduce((a, o) => a + Number(o.subtotal), 0) + S.enr.filter((e) => e.status === 'pagado' && e.paid_at && dayKey(e.paid_at) === k).reduce((a, e) => a + Number(e.amount), 0);
   const todayOrders = valid.filter((o) => dayKey(o.created_at) === t);
   const toCollect = valid.filter((o) => o.status === 'esperando_pago');
   const week = t; const in7 = dayKey(Date.now() + 7 * 864e5);
@@ -237,6 +256,7 @@ function pInicio() {
   valid.filter((o) => o.status === 'pagado').forEach((o) => todo.push({ dot: 'warn', t: o.mode === 'delivery' ? `Pedir delivery · ${o.code}` : `Preparar pedido · ${o.code}`, s: `${o.customer_name} · ${o.wanted_date ? 'para ' + fmtDay(o.wanted_date).toLowerCase() : fmtWhen(o.created_at)}`, go: `o:${o.id}` }));
   valid.filter((o) => o.status === 'cotizando_envio').forEach((o) => todo.push({ dot: Date.now() - new Date(o.updated_at) > 10 * 6e4 ? 'red' : 'warn', t: `Esperando cotización del delivery · ${o.code}`, s: 'Si ningún repartidor responde, asígnalo a mano', go: `o:${o.id}` }));
   valid.filter((o) => o.status === 'envio_cotizado').forEach((o) => todo.push({ dot: 'green', t: `Despachar · ${o.code}`, s: `${o.customer_name} · delivery ${money(o.delivery_cost)}`, go: `o:${o.id}` }));
+  S.enr.filter((e) => e.status === 'esperando_pago').forEach((e) => todo.push({ dot: 'warn', t: `Confirmar pago · ${e.title}`, s: `${e.name} · ${money(e.amount)} · ${fmtWhen(e.created_at)}`, go: `e:${e.id}` }));
   S.res.filter((r) => r.status === 'solicitud').forEach((r) => todo.push({ dot: 'warn', t: `Responder solicitud · ${r.occasion || 'Celebración'}`, s: `${r.name} · ${fmtDay(r.date)} · ${r.people} personas`, go: `r:${r.id}` }));
 
   const setup = [
@@ -251,7 +271,7 @@ function pInicio() {
 
   $('view').innerHTML = `
     <div class="kpis">
-      <a class="kpi" href="#pedidos"><span class="k">Ventas de hoy</span><span class="v">${money(salesDay(t))}</span><span class="s">Pedidos con pago confirmado</span></a>
+      <a class="kpi" href="#pedidos"><span class="k">Ventas de hoy</span><span class="v">${money(salesDay(t))}</span><span class="s">Pedidos, recetas y cursos pagados</span></a>
       <a class="kpi" href="#pedidos"><span class="k">Pedidos de hoy</span><span class="v">${todayOrders.length}</span><span class="s">${todayOrders.filter((o) => o.mode === 'delivery').length} con delivery</span></a>
       <a class="kpi" href="#pedidos" data-filter="cobrar"><span class="k">Por cobrar</span><span class="v">${toCollect.length}</span><span class="s">${money(toCollect.reduce((a, o) => a + Number(o.subtotal), 0))} pendientes</span></a>
       <a class="kpi" href="#reservas"><span class="k">Reservas · 7 días</span><span class="v">${upRes.length}</span><span class="s">${upRes.reduce((a, r) => a + r.people, 0)} personas</span></a>
@@ -283,7 +303,7 @@ function pInicio() {
 }
 $('view').addEventListener('click', (e) => {
   const g = e.target.closest('[data-go]');
-  if (g) { const [k, id] = g.dataset.go.split(':'); if (k === 'o') openOrder(id); else openRes(id); return; }
+  if (g) { const [k, id] = g.dataset.go.split(':'); if (k === 'o') openOrder(id); else if (k === 'e') openEnr(id); else openRes(id); return; }
   const f = e.target.closest('[data-filter]'); if (f) V.oFilter = f.dataset.filter;
   const ps = e.target.closest('[data-pstate]'); if (ps) V.pState = ps.dataset.pstate;
 });
@@ -517,7 +537,7 @@ function openProduct(p) {
   openPanel(isNew ? 'Nuevo producto' : p.name, body, `<button class="btn ghost" type="button" id="eCancel">Cancelar</button><button class="btn" type="button" id="eSave">Guardar</button>`, 'product', p?.id);
 
   const drawPhotos = () => {
-    $('eP').innerHTML = ed.images.map((u, i) => `<div class="photo"><img src="${esc(u)}" alt="Foto ${i + 1}">${i === 0 ? '<span class="cover">Portada</span>' : ''}
+    $('eP').innerHTML = ed.images.map((u, i) => `<div class="photo"><img src="${esc(u)}" alt="Foto ${i + 1}">${i === 0 ? '<span class="cvr">Portada</span>' : ''}
       <div class="tools"><button type="button" data-mv="${i}|-1" aria-label="Mover a la izquierda" ${i === 0 ? 'disabled' : ''}>‹</button><button type="button" data-rm="${i}" aria-label="Quitar foto">×</button><button type="button" data-mv="${i}|1" aria-label="Mover a la derecha" ${i === ed.images.length - 1 ? 'disabled' : ''}>›</button></div></div>`).join('')
       + [...Array(ed.uploading)].map(() => '<div class="photo" style="display:grid;place-items:center"><span class="hint">Subiendo…</span></div>').join('')
       + `<label class="addphoto" id="eDrop"><b>+</b>Agregar fotos<input type="file" id="eFile" accept="image/*" multiple></label>`;
@@ -717,5 +737,278 @@ function pAjustes() {
     save({ qr_img: qr, qr_bank: $('cfBank').value.trim() });
   };
 }
+
+// ───────── Fotos (editor reutilizable) ─────────
+function photoEditor(box, images, folder) {
+  const ed = { images: [...images], uploading: 0 };
+  const draw = () => {
+    box.innerHTML = ed.images.map((u, i) => `<div class="photo"><img src="${esc(u)}" alt="Foto ${i + 1}">${i === 0 ? '<span class="cvr">Portada</span>' : ''}
+      <div class="tools"><button type="button" data-mv="${i}|-1" aria-label="Mover a la izquierda" ${i === 0 ? 'disabled' : ''}>‹</button><button type="button" data-rm="${i}" aria-label="Quitar foto">×</button><button type="button" data-mv="${i}|1" aria-label="Mover a la derecha" ${i === ed.images.length - 1 ? 'disabled' : ''}>›</button></div></div>`).join('')
+      + [...Array(ed.uploading)].map(() => '<div class="photo" style="display:grid;place-items:center"><span class="hint">Subiendo…</span></div>').join('')
+      + `<label class="addphoto"><b>+</b>Agregar fotos<input type="file" accept="image/*" multiple></label>`;
+    const inp = box.querySelector('input[type=file]'); const dz = box.querySelector('.addphoto');
+    inp.onchange = () => up([...inp.files]);
+    dz.ondragover = (e) => { e.preventDefault(); dz.classList.add('drag'); };
+    dz.ondragleave = () => dz.classList.remove('drag');
+    dz.ondrop = (e) => { e.preventDefault(); up([...e.dataTransfer.files].filter((f) => f.type.startsWith('image/'))); };
+  };
+  const up = async (files) => {
+    if (!files.length) return;
+    ed.uploading += files.length; draw();
+    for (const f of files) {
+      const blob = await compress(f);
+      const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 6)}.jpg`;
+      const { error } = await supabase.storage.from('productos').upload(path, blob, { contentType: 'image/jpeg' });
+      ed.uploading--;
+      if (error) toast('No se pudo subir una foto.', true); else ed.images.push(supabase.storage.from('productos').getPublicUrl(path).data.publicUrl);
+      draw();
+    }
+  };
+  box.addEventListener('click', (e) => {
+    const m = e.target.closest('[data-mv]'), r = e.target.closest('[data-rm]');
+    if (m) { const [i, d] = m.dataset.mv.split('|').map(Number); [ed.images[i], ed.images[i + d]] = [ed.images[i + d], ed.images[i]]; draw(); }
+    if (r) { ed.images.splice(Number(r.dataset.rm), 1); draw(); }
+  });
+  draw();
+  return ed;
+}
+const uniqueSlug = (title, list, selfId) => {
+  const base = slugify(title) || 'item'; let s = base, n = 2;
+  while (list.some((x) => x.slug === s && x.id !== selfId)) s = `${base}-${n++}`;
+  return s;
+};
+const pubSwitch = (id, on, a = 'Publicada', b = 'Borrador') => `<label class="sw"><input type="checkbox" data-pub="${id}" ${on ? 'checked' : ''}>${on ? a : b}</label>`;
+
+// ───────── Recetas ─────────
+function pRecetas() {
+  head('Recetas', 'Tu recetario tipo blog. Las recetas gratis se leen completas; las premium se desbloquean al pagar.', `<a class="btn ghost only-desk" href="recetas.html" target="_blank" rel="noopener">Ver recetario</a><button class="btn" type="button" id="rNew">+ Nueva receta</button>`);
+  $('rNew').onclick = () => openRecipe(null);
+  $('view').innerHTML = S.recipes.length ? `<div class="pgrid">${S.recipes.map((r) => { const im = (r.images || [])[0]; const sold = S.enr.filter((e) => e.recipe_id === r.id && e.status === 'pagado').length; return `<article class="pcard ${r.published ? '' : 'off'}">
+      <button class="pimg" type="button" data-edit="${r.id}" aria-label="Editar ${esc(r.title)}" style="aspect-ratio:4/3">${im ? `<img src="${esc(safeImg(im))}" alt="" loading="lazy">` : '<span class="nph">Sin foto</span>'}</button>
+      <div class="pb"><div class="pn">${esc(r.title)}</div><div class="pm">${r.access === 'paid' ? `Premium · ${money(r.price)} · ${sold} ${sold === 1 ? 'venta' : 'ventas'}` : 'Gratis'}</div>
+        <div class="prow2">${pubSwitch(r.id, r.published)}<button class="sm" type="button" data-edit="${r.id}">Editar</button></div></div></article>`; }).join('')}</div>`
+    : '<div class="empty-state">Todavía no hay recetas. Crea la primera con “Nueva receta”.</div>';
+  $('view').querySelectorAll('[data-edit]').forEach((b) => b.onclick = () => openRecipe(S.recipes.find((r) => r.id === b.dataset.edit)));
+  $('view').querySelectorAll('[data-pub]').forEach((i) => i.onchange = async () => {
+    const r = S.recipes.find((x) => x.id === i.dataset.pub);
+    const patch = { published: i.checked, ...(i.checked && !r.published_at ? { published_at: new Date().toISOString() } : {}) };
+    const { error } = await supabase.from('recipes').update(patch).eq('id', r.id);
+    if (error) { i.checked = !i.checked; return toast('No se pudo cambiar.', true); }
+    Object.assign(r, patch); render(); toast(i.checked ? 'Receta publicada.' : 'Receta guardada como borrador.');
+  });
+}
+function openRecipe(r) {
+  const c = (r && S.rcontent[r.id]) || {};
+  const groups = (c.ingredients || []).length ? c.ingredients : [{ group: '', items: [] }];
+  const body = `
+    <section class="sec"><h3>Fotos</h3><div class="photos" id="rcP"></div></section>
+    <section class="sec"><h3>Presentación</h3>
+      <label class="fld">Título<input id="rcT" value="${esc(r?.title || '')}" placeholder="Ej.: Bûche de Noël de chocolate"></label>
+      <label class="fld">Resumen (aparece en la tarjeta del recetario)<textarea id="rcE" rows="2">${esc(r?.excerpt || '')}</textarea></label>
+      <div class="two"><label class="fld">Tiempo total (min)<input id="rcM" type="number" min="0" value="${r?.time_min ?? ''}"></label><label class="fld">Rinde<input id="rcS" value="${esc(r?.servings || '')}" placeholder="Ej.: 8 porciones"></label></div>
+      <div class="two"><label class="fld">Dificultad<select id="rcD">${['', 'Fácil', 'Media', 'Avanzada'].map((d) => `<option ${r?.difficulty === d ? 'selected' : ''} value="${d}">${d || 'Sin indicar'}</option>`).join('')}</select></label>
+        <label class="fld">Etiquetas (separadas por coma)<input id="rcG" value="${esc((r?.tags || []).join(', '))}" placeholder="Navidad, chocolate"></label></div></section>
+    <section class="sec"><h3>Acceso</h3><div class="togs"><label><input type="radio" name="rcA" value="free" ${r?.access !== 'paid' ? 'checked' : ''}>Gratis</label><label><input type="radio" name="rcA" value="paid" ${r?.access === 'paid' ? 'checked' : ''}>Premium (de pago)</label></div>
+      <label class="fld ${r?.access === 'paid' ? '' : 'hidden'}" id="rcPW" style="max-width:200px">Precio (Bs)<input id="rcPr" type="number" min="1" value="${r?.price ?? ''}"></label>
+      <p class="hint">En las premium, el público ve la foto, el título y el resumen. Ingredientes y pasos se abren al pagar.</p></section>
+    <section class="sec"><h3>Introducción</h3><label class="fld">Cuéntale al lector la historia o el porqué de la receta<textarea id="rcI" rows="4">${esc(c.intro || '')}</textarea></label></section>
+    <section class="sec"><h3>Ingredientes</h3><div id="rcIg" class="stack" style="gap:12px"></div><button class="sm" type="button" id="rcIgAdd" style="align-self:flex-start">+ Agregar grupo (ej.: Masa, Relleno)</button></section>
+    <section class="sec"><h3>Preparación</h3><label class="fld">Un paso por línea<textarea id="rcSt" rows="8">${esc((c.steps || []).join('\n'))}</textarea></label></section>
+    <section class="sec"><h3>El secreto de Michelle</h3><label class="fld">Un consejo final (opcional)<textarea id="rcTp" rows="2">${esc(c.tips || '')}</textarea></label></section>
+    <label class="sw"><input type="checkbox" id="rcPub" ${r?.published ? 'checked' : ''}>Publicada en el recetario</label>
+    ${r ? '<button type="button" class="danger" id="rcDel">Eliminar receta</button>' : ''}`;
+  openPanel(r ? r.title : 'Nueva receta', body, `<button class="btn ghost" type="button" id="rcX">Cancelar</button><button class="btn" type="button" id="rcOk">Guardar</button>`, 'recipe', r?.id);
+  const ph = photoEditor($('rcP'), (r?.images || []).map(safeImg).filter(Boolean), `recetas/${r?.id || 'nueva'}`);
+  const addGroup = (g = { group: '', items: [] }) => {
+    const d = document.createElement('div'); d.className = 'cardx stack'; d.style.padding = '12px'; d.style.gap = '8px';
+    d.innerHTML = `<div class="inline"><label class="fld">Grupo (opcional)<input placeholder="Ej.: Masa" value="${esc(g.group || '')}"></label><button type="button" class="sm" aria-label="Quitar grupo" style="min-height:46px">×</button></div><label class="fld">Un ingrediente por línea<textarea rows="5" placeholder="250 g de harina&#10;3 huevos">${esc((g.items || []).join('\n'))}</textarea></label>`;
+    d.querySelector('button').onclick = () => d.remove();
+    $('rcIg').appendChild(d);
+  };
+  groups.forEach(addGroup);
+  $('rcIgAdd').onclick = () => addGroup();
+  $('panelBody').querySelectorAll('input[name=rcA]').forEach((i) => i.onchange = () => $('rcPW').classList.toggle('hidden', i.value !== 'paid' || !i.checked));
+  $('rcX').onclick = closePanel;
+  if ($('rcDel')) $('rcDel').onclick = async (e) => {
+    if (!armed(e.target, '¿Eliminar esta receta? Toca otra vez')) return;
+    const { error } = await supabase.from('recipes').delete().eq('id', r.id);
+    if (error) return toast('No se pudo eliminar.', true);
+    S.recipes = S.recipes.filter((x) => x.id !== r.id); closePanel(); render(); toast('Receta eliminada.');
+  };
+  $('rcOk').onclick = async () => {
+    const title = $('rcT').value.trim();
+    if (!title) { $('rcT').focus(); return toast('Escribe el título.', true); }
+    if (ph.uploading) return toast('Espera a que terminen de subir las fotos.', true);
+    const access = document.querySelector('input[name=rcA]:checked').value;
+    const price = Number($('rcPr').value) || 0;
+    if (access === 'paid' && price <= 0) { $('rcPr').focus(); return toast('Escribe el precio de la receta premium.', true); }
+    const pub = $('rcPub').checked;
+    const row = { title, slug: r?.slug || uniqueSlug(title, S.recipes, r?.id), excerpt: $('rcE').value.trim(), images: ph.images,
+      time_min: $('rcM').value === '' ? null : Number($('rcM').value), servings: $('rcS').value.trim(), difficulty: $('rcD').value,
+      tags: $('rcG').value.split(',').map((t) => t.trim()).filter(Boolean), access, price: access === 'paid' ? price : 0,
+      published: pub, published_at: r?.published_at || (pub ? new Date().toISOString() : null) };
+    $('rcOk').disabled = true;
+    const q = r ? supabase.from('recipes').update(row).eq('id', r.id).select().single() : supabase.from('recipes').insert(row).select().single();
+    const { data, error } = await q;
+    if (error) { $('rcOk').disabled = false; return toast('No se pudo guardar la receta.', true); }
+    const content = { recipe_id: data.id, intro: $('rcI').value.trim(), tips: $('rcTp').value.trim(),
+      steps: $('rcSt').value.split('\n').map((x) => x.trim()).filter(Boolean),
+      ingredients: [...$('rcIg').children].map((d) => ({ group: d.querySelector('input').value.trim(), items: d.querySelector('textarea').value.split('\n').map((x) => x.trim()).filter(Boolean) })).filter((g) => g.items.length) };
+    const { error: e2 } = await supabase.from('recipe_content').upsert(content);
+    $('rcOk').disabled = false;
+    if (e2) return toast('Se guardó la receta, pero no los ingredientes y pasos. Inténtalo de nuevo.', true);
+    S.rcontent[data.id] = content;
+    const i = S.recipes.findIndex((x) => x.id === data.id); if (i >= 0) S.recipes[i] = data; else S.recipes.unshift(data);
+    closePanel(); render(); toast(r ? 'Receta actualizada.' : pub ? 'Receta publicada.' : 'Receta guardada como borrador.');
+  };
+}
+
+// ───────── Cursos y talleres ─────────
+const toLocalParts = (iso) => { if (!iso) return ['', '']; const d = new Date(iso); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); const s = d.toISOString(); return [s.slice(0, 10), s.slice(11, 16)]; };
+const seatsTaken = (c) => S.enr.filter((e) => e.course_id === c.id && e.status !== 'cancelado').length;
+function pCursos() {
+  head('Cursos y talleres', 'Talleres presenciales con cupos y cursos grabados en video.', `<a class="btn ghost only-desk" href="cursos.html" target="_blank" rel="noopener">Ver página</a><button class="btn" type="button" id="cNew">+ Nuevo curso o taller</button>`);
+  $('cNew').onclick = () => openCourse(null);
+  const fmt = (iso) => new Date(iso).toLocaleString('es-BO', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  $('view').innerHTML = S.courses.length ? `<div class="list">${S.courses.map((c) => { const im = (c.images || [])[0]; const n = seatsTaken(c); const past = c.kind === 'presencial' && c.starts_at && new Date(c.starts_at) < new Date(); return `<div class="cardx rowx">
+      <span class="swatch" style="width:64px;height:64px;background:#E6DCCB ${im ? `url('${esc(safeImg(im))}') center/cover` : ''}"></span>
+      <div><b>${esc(c.title)}</b><div class="hint">${c.kind === 'presencial' ? `Taller presencial${c.starts_at ? ' · ' + esc(fmt(c.starts_at)) : ''}${past ? ' · ya pasó' : ''}` : `Curso grabado · ${S.lessons.filter((l) => l.course_id === c.id).length} clases`} · ${Number(c.price) ? money(c.price) : 'Gratis'}</div>
+        <div class="hint">${n} ${n === 1 ? 'inscrito' : 'inscritos'}${c.kind === 'presencial' && c.capacity ? ` de ${c.capacity} cupos` : ''}</div></div>
+      ${pubSwitch(c.id, c.published, 'Publicado', 'Borrador')}<button class="sm" type="button" data-edit="${c.id}">Editar</button></div>`; }).join('')}</div>`
+    : '<div class="empty-state">Todavía no hay cursos ni talleres. Crea el primero.</div>';
+  $('view').querySelectorAll('[data-edit]').forEach((b) => b.onclick = () => openCourse(S.courses.find((c) => c.id === b.dataset.edit)));
+  $('view').querySelectorAll('[data-pub]').forEach((i) => i.onchange = async () => {
+    const { error } = await supabase.from('courses').update({ published: i.checked }).eq('id', i.dataset.pub);
+    if (error) { i.checked = !i.checked; return toast('No se pudo cambiar.', true); }
+    S.courses.find((c) => c.id === i.dataset.pub).published = i.checked; render(); toast(i.checked ? 'Publicado.' : 'Guardado como borrador.');
+  });
+}
+function openCourse(c) {
+  const kind = c?.kind || 'presencial';
+  const [d, t] = toLocalParts(c?.starts_at);
+  const lessons = c ? S.lessons.filter((l) => l.course_id === c.id).sort((a, b) => a.sort - b.sort) : [];
+  const enrolled = c ? S.enr.filter((e) => e.course_id === c.id) : [];
+  const body = `
+    <section class="sec"><h3>Tipo</h3><div class="togs"><label><input type="radio" name="cK" value="presencial" ${kind === 'presencial' ? 'checked' : ''}>Taller presencial</label><label><input type="radio" name="cK" value="grabado" ${kind === 'grabado' ? 'checked' : ''}>Curso grabado</label></div></section>
+    <section class="sec"><h3>Fotos</h3><div class="photos" id="cP"></div></section>
+    <section class="sec"><h3>Información</h3>
+      <label class="fld">Título<input id="cT" value="${esc(c?.title || '')}" placeholder="Ej.: Taller de macarons"></label>
+      <label class="fld">Resumen (una o dos líneas)<textarea id="cE" rows="2">${esc(c?.excerpt || '')}</textarea></label>
+      <label class="fld">Descripción completa<textarea id="cD" rows="5" placeholder="Qué van a aprender, para quién es, qué necesitan traer…">${esc(c?.description || '')}</textarea></label>
+      <div class="two"><label class="fld">Precio (Bs, 0 = gratis)<input id="cPr" type="number" min="0" value="${c?.price ?? ''}"></label><label class="fld">Nivel<input id="cL" value="${esc(c?.level || '')}" placeholder="Ej.: Principiante"></label></div>
+      <div class="two"><label class="fld">Duración<input id="cDu" value="${esc(c?.duration || '')}" placeholder="Ej.: 3 horas"></label><label class="fld">Incluye<input id="cIn" value="${esc(c?.includes || '')}" placeholder="Ej.: Materiales y caja para llevar"></label></div></section>
+    <section class="sec ${kind === 'presencial' ? '' : 'hidden'}" id="cPres"><h3>Fecha y lugar</h3>
+      <div class="two"><label class="fld">Día<input id="cDay" type="date" value="${d}"></label><label class="fld">Hora<input id="cHour" type="time" value="${t}"></label></div>
+      <label class="fld">Lugar<input id="cPl" value="${esc(c?.place || '')}" placeholder="Ej.: Chez Michelle, Av. …"></label>
+      <label class="fld" style="max-width:200px">Cupos<input id="cCap" type="number" min="1" value="${c?.capacity ?? ''}"></label></section>
+    <section class="sec ${kind === 'grabado' ? '' : 'hidden'}" id="cRec"><h3>Clases en video</h3>
+      <p class="hint">Sube cada video a YouTube como <b>no listado</b> o a Vimeo y pega aquí el enlace. Marca “Muestra gratis” en las clases que cualquiera puede ver.</p>
+      <div id="cLs" class="stack" style="gap:10px"></div><button class="sm" type="button" id="cLAdd" style="align-self:flex-start">+ Agregar clase</button></section>
+    ${enrolled.length ? `<section class="sec"><h3>Inscritos (${enrolled.filter((e) => e.status !== 'cancelado').length})</h3><div class="lines">${enrolled.map((e) => `<div><span>${esc(e.name)} · <a href="${waLink(e.phone)}" target="_blank" rel="noopener">+${esc(e.phone)}</a></span><button class="sm" type="button" data-enr="${e.id}">${esc(ENR[e.status]?.[0] || e.status)}</button></div>`).join('')}</div></section>` : ''}
+    <label class="sw"><input type="checkbox" id="cPub" ${c?.published ? 'checked' : ''}>Publicado en la página de cursos</label>
+    ${c ? '<button type="button" class="danger" id="cDel">Eliminar</button>' : ''}`;
+  openPanel(c ? c.title : 'Nuevo curso o taller', body, `<button class="btn ghost" type="button" id="cX">Cancelar</button><button class="btn" type="button" id="cOk">Guardar</button>`, 'course', c?.id);
+  const ph = photoEditor($('cP'), (c?.images || []).map(safeImg).filter(Boolean), `cursos/${c?.id || 'nuevo'}`);
+  const addLesson = (l = {}) => {
+    const d = document.createElement('div'); d.className = 'cardx stack'; d.style.padding = '12px'; d.style.gap = '8px';
+    d.innerHTML = `<div class="inline"><label class="fld">Título de la clase<input data-k="title" value="${esc(l.title || '')}"></label><label class="fld" style="max-width:110px">Duración<input data-k="duration" value="${esc(l.duration || '')}" placeholder="12 min"></label></div>
+      <label class="fld">Enlace del video<input data-k="video_url" value="${esc(l.video_url || '')}" placeholder="https://youtu.be/…"></label>
+      <label class="fld">Descripción (opcional)<input data-k="description" value="${esc(l.description || '')}"></label>
+      <div class="inline" style="justify-content:space-between"><label class="sw"><input type="checkbox" data-k="free_preview" ${l.free_preview ? 'checked' : ''}>Muestra gratis</label>
+        <span><button type="button" class="sm" data-up aria-label="Subir">↑</button> <button type="button" class="sm" data-down aria-label="Bajar">↓</button> <button type="button" class="sm" data-del aria-label="Quitar clase">×</button></span></div>`;
+    d.querySelector('[data-up]').onclick = () => d.previousElementSibling && d.parentNode.insertBefore(d, d.previousElementSibling);
+    d.querySelector('[data-down]').onclick = () => d.nextElementSibling && d.parentNode.insertBefore(d.nextElementSibling, d);
+    d.querySelector('[data-del]').onclick = () => d.remove();
+    $('cLs').appendChild(d);
+  };
+  (lessons.length ? lessons : (kind === 'grabado' ? [{}] : [])).forEach(addLesson);
+  $('cLAdd').onclick = () => addLesson();
+  $('panelBody').querySelectorAll('input[name=cK]').forEach((i) => i.onchange = () => {
+    const k = document.querySelector('input[name=cK]:checked').value;
+    $('cPres').classList.toggle('hidden', k !== 'presencial'); $('cRec').classList.toggle('hidden', k !== 'grabado');
+    if (k === 'grabado' && !$('cLs').children.length) addLesson();
+  });
+  $('panelBody').querySelectorAll('[data-enr]').forEach((b) => b.onclick = () => openEnr(b.dataset.enr));
+  $('cX').onclick = closePanel;
+  if ($('cDel')) $('cDel').onclick = async (e) => {
+    if (!armed(e.target, '¿Eliminar? Toca otra vez')) return;
+    const { error } = await supabase.from('courses').delete().eq('id', c.id);
+    if (error) return toast('No se pudo eliminar.', true);
+    S.courses = S.courses.filter((x) => x.id !== c.id); closePanel(); render(); toast('Eliminado.');
+  };
+  $('cOk').onclick = async () => {
+    const title = $('cT').value.trim();
+    if (!title) { $('cT').focus(); return toast('Escribe el título.', true); }
+    if (ph.uploading) return toast('Espera a que terminen de subir las fotos.', true);
+    const k = document.querySelector('input[name=cK]:checked').value;
+    let starts = null;
+    if (k === 'presencial') {
+      if (!$('cDay').value || !$('cHour').value) return toast('Elige el día y la hora del taller.', true);
+      starts = new Date(`${$('cDay').value}T${$('cHour').value}:00`).toISOString();
+    }
+    const ls = k === 'grabado' ? [...$('cLs').children].map((d, i) => { const g = (key) => d.querySelector(`[data-k=${key}]`); return { sort: i + 1, title: g('title').value.trim(), duration: g('duration').value.trim(), video_url: g('video_url').value.trim(), description: g('description').value.trim(), free_preview: g('free_preview').checked }; }).filter((l) => l.title) : [];
+    if (k === 'grabado' && ls.some((l) => l.video_url && !/^https:\/\//.test(l.video_url))) return toast('Revisa los enlaces de video: deben empezar con https://', true);
+    const row = { kind: k, title, slug: c?.slug || uniqueSlug(title, S.courses, c?.id), excerpt: $('cE').value.trim(), description: $('cD').value.trim(),
+      images: ph.images, price: Number($('cPr').value) || 0, level: $('cL').value.trim(), duration: $('cDu').value.trim(), includes: $('cIn').value.trim(),
+      starts_at: starts, place: k === 'presencial' ? $('cPl').value.trim() : '', capacity: k === 'presencial' && $('cCap').value ? Number($('cCap').value) : null, published: $('cPub').checked };
+    $('cOk').disabled = true;
+    const { data, error } = await (c ? supabase.from('courses').update(row).eq('id', c.id).select().single() : supabase.from('courses').insert(row).select().single());
+    if (error) { $('cOk').disabled = false; return toast('No se pudo guardar.', true); }
+    await supabase.from('course_lessons').delete().eq('course_id', data.id);
+    if (ls.length) {
+      const { error: e2 } = await supabase.from('course_lessons').insert(ls.map((l) => ({ ...l, course_id: data.id })));
+      if (e2) { $('cOk').disabled = false; return toast('Se guardó el curso, pero no las clases. Inténtalo de nuevo.', true); }
+    }
+    $('cOk').disabled = false;
+    await loadLearn(); closePanel(); render(); toast(c ? 'Cambios guardados.' : 'Creado.');
+  };
+}
+
+// ───────── Inscripciones (cursos y recetas premium) ─────────
+const ENR = { esperando_pago: ['Por cobrar', 'warn'], pagado: ['Pagado', 'ok'], cancelado: ['Cancelado', 'mute'] };
+const EF = { cobrar: ['Por cobrar', (e) => e.status === 'esperando_pago'], pagado: ['Pagadas', (e) => e.status === 'pagado'], cancel: ['Canceladas', (e) => e.status === 'cancelado'], todas: ['Todas', () => true] };
+V.eFilter = 'cobrar';
+const accessLink = (e) => new URL(`acceso.html?t=${e.token}`, location.href).href;
+function pInscripciones() {
+  head('Inscripciones', 'Compras de recetas premium e inscripciones a cursos y talleres.');
+  const list = S.enr.filter(EF[V.eFilter][1]);
+  $('view').innerHTML = `<div class="chips" role="group" aria-label="Filtrar inscripciones">${Object.entries(EF).map(([k, [t, f]]) => `<button type="button" data-ef="${k}" aria-pressed="${V.eFilter === k}">${esc(t)} <span class="n">${S.enr.filter(f).length}</span></button>`).join('')}</div>
+    ${list.length ? `<div class="list">${list.map((e) => `<button class="item" type="button" data-enr="${e.id}"><div><div class="t">${esc(e.name)} · ${esc(e.title)}</div><div class="m">${e.item_type === 'recipe' ? 'Receta premium' : 'Curso'} · ${esc(fmtWhen(e.created_at))} · ${esc(e.code)}</div></div><div class="r"><b>${Number(e.amount) ? money(e.amount) : 'Gratis'}</b><span class="st ${ENR[e.status][1]}">${ENR[e.status][0]}</span></div></button>`).join('')}</div>` : `<div class="empty-state">No hay inscripciones ${esc(EF[V.eFilter][0].toLowerCase())}.</div>`}`;
+  $('view').querySelectorAll('[data-ef]').forEach((b) => b.onclick = () => { V.eFilter = b.dataset.ef; render(); });
+  $('view').querySelectorAll('[data-enr]').forEach((b) => b.onclick = () => openEnr(b.dataset.enr));
+}
+function openEnr(id) {
+  const e = S.enr.find((x) => x.id === id); if (!e) return;
+  const out = S.outbox['e:' + e.id] || [];
+  const body = `<span class="st ${ENR[e.status][1]}">${ENR[e.status][0]}</span>
+    ${out.length ? `<div class="outbox"><b>Envía este mensaje por WhatsApp</b>${out.map((m) => `<a href="${esc(m.url)}" target="_blank" rel="noopener">Para ${esc(first(e.name))}</a>`).join('')}</div>` : ''}
+    <section class="sec"><h3>Detalle</h3><dl class="kv">
+      <dt>${e.item_type === 'recipe' ? 'Receta' : 'Curso'}</dt><dd>${esc(e.title)}</dd>
+      <dt>Nombre</dt><dd>${esc(e.name)}</dd><dt>WhatsApp</dt><dd><a href="${waLink(e.phone)}" target="_blank" rel="noopener">+${esc(e.phone)}</a></dd>
+      ${e.email ? `<dt>Correo</dt><dd>${esc(e.email)}</dd>` : ''}
+      <dt>Monto</dt><dd>${Number(e.amount) ? money(e.amount) : 'Gratis'}</dd><dt>Código</dt><dd>${esc(e.code)}</dd>
+      <dt>Fecha</dt><dd>${esc(fmtWhen(e.created_at))}</dd>${e.paid_at ? `<dt>Pagado</dt><dd>${esc(fmtWhen(e.paid_at))}</dd>` : ''}</dl></section>
+    <section class="sec"><h3>Enlace de acceso</h3><p class="hint">Es el enlace personal del cliente. Ahí ve el QR para pagar y, cuando está pagado, el contenido.</p><button class="sm" type="button" id="eCopy" style="align-self:flex-start">Copiar enlace</button></section>
+    ${e.status !== 'cancelado' ? '<button type="button" class="danger" id="eCancel">Cancelar inscripción</button>' : ''}`;
+  const foot = `<a class="btn ghost" href="${waLink(e.phone, `Hola ${first(e.name)}, te escribimos de Chez Michelle por ${e.title}. `)}" target="_blank" rel="noopener">Escribir</a>${e.status === 'esperando_pago' ? '<button class="btn" type="button" id="eOk">Confirmar pago recibido</button>' : ''}`;
+  openPanel('Inscripción ' + e.code, body, foot, 'enr', e.id);
+  $('eCopy').onclick = async () => { try { await navigator.clipboard.writeText(accessLink(e)); toast('Enlace copiado.'); } catch { prompt('Copia el enlace:', accessLink(e)); } };
+  const reload = async () => { const { data } = await supabase.from('enrollments').select('*').order('created_at', { ascending: false }).limit(500); S.enr = data || []; drawNav(); render(); openEnr(e.id); };
+  if ($('eOk')) $('eOk').onclick = async () => {
+    $('eOk').disabled = true;
+    const r = await fn({ action: 'confirmar_inscripcion', enrollment_id: e.id });
+    if (!r) { $('eOk').disabled = false; return; }
+    const manual = (r.sent || []).filter((m) => m.status !== 'enviado');
+    if (manual.length) S.outbox['e:' + e.id] = manual;
+    toast('Pago confirmado. El cliente ya tiene acceso.'); reload();
+  };
+  if ($('eCancel')) $('eCancel').onclick = async (ev) => {
+    if (!armed(ev.target)) return;
+    const { error } = await supabase.from('enrollments').update({ status: 'cancelado' }).eq('id', e.id);
+    if (error) return toast('No se pudo cancelar.', true);
+    toast('Inscripción cancelada.'); reload();
+  };
+}
+
 
 start();

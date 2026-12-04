@@ -172,11 +172,30 @@ function readBank(b: any) {
   return { code, amount: Number(b.amount ?? b.monto ?? 0), tx: String(b.transaction_id ?? b.id ?? ref) };
 }
 
+// Inscripción pagada: avisa al cliente con su enlace de acceso
+async function enrollPaid(id: string, ref: string) {
+  const { data: e } = await db.from("enrollments").update({ status: "pagado", paid_at: new Date().toISOString(), payment_ref: ref })
+    .eq("id", id).eq("status", "esperando_pago").select("*").maybeSingle();
+  if (!e) return { already: true, sent: [] as Sent[] };
+  const link = `${SITE}/acceso.html?t=${e.token}`;
+  const body = e.item_type === "recipe"
+    ? `Hola ${first(e.name)}, recibimos tu pago ✅ Ya puedes ver la receta completa de ${e.title} aquí:\n${link}`
+    : `Hola ${first(e.name)}, recibimos tu pago ✅ Tu inscripción a ${e.title} está confirmada. Todo lo que necesitas está aquí:\n${link}`;
+  return { already: false, sent: [await send(e.phone, body, null)] };
+}
+
 async function onBank(b: any) {
   const { code, amount, tx } = readBank(b);
   if (!code) return { ok: false, error: "sin código de pedido" };
   const { data: o } = await db.from("orders").select("*").eq("code", code).maybeSingle();
-  if (!o) return { ok: false, error: "pedido no encontrado" };
+  if (!o) {
+    const { data: e } = await db.from("enrollments").select("*").eq("code", code).maybeSingle();
+    if (!e) return { ok: false, error: "código no encontrado" };
+    if (e.status !== "esperando_pago") return { ok: true, ignored: true };
+    if (amount + 0.001 < Number(e.amount)) return { ok: false, error: "monto menor al de la inscripción" };
+    await enrollPaid(e.id, tx);
+    return { ok: true, paid: "inscripcion" };
+  }
   if (o.status === "esperando_pago") {
     if (amount + 0.001 < Number(o.subtotal)) return { ok: false, error: "monto menor al pedido" };
     await markPaid(o.id, tx);
@@ -222,6 +241,10 @@ async function adminAction(b: any) {
       return { sent: [await send(o.phone, `Recibimos el pago del delivery del pedido ${o.code} ✅ Ya sale para tu casa.`, o.id)] };
     }
     case "ping": return { ok: true };
+    case "confirmar_inscripcion": {
+      if (!b.enrollment_id) return { error: "inscripción no encontrada" };
+      return await enrollPaid(String(b.enrollment_id), String(b.ref ?? "manual"));
+    }
     case "estado": {
       if (!o) return { error: "pedido no encontrado" };
       const msgs: Record<string, string> = {

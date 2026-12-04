@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tu acceso · Chez Michelle</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0F1430">
+  <link rel="icon" href="img/logo-azul.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="">
+  <header class="top" style="padding-bottom:16px">
+    <div class="wrap toprow">
+      <a href="./" class="brand"><img class="logo" src="img/logo-blanco.png" alt="Chez Michelle Pâtisserie"></a>
+      <nav class="mainnav" aria-label="Secciones">
+        <a href="./" data-nav="catalogo">Catálogo</a>
+        <a href="recetas.html" data-nav="recetas">Recetas</a>
+        <a href="cursos.html" data-nav="cursos">Cursos y talleres</a>
+        <a href="reservas.html" data-nav="reservas">Reservas</a>
+      </nav>
+      <div class="topbtns"><button class="pill menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-label="Abrir menú">Menú</button></div>
+    </div>
+  </header>
+
+  <main class="wrap" style="padding-top:28px;padding-bottom:60px">
+    <div class="page" style="padding:0;max-width:760px" id="state">
+      <section class="box"><div class="caps" id="aCode"></div><h2 id="aTitle">Cargando…</h2><p class="hint" id="aSub"></p></section>
+      <section class="box hidden" id="payBox">
+        <h2>Paga con QR</h2>
+        <div class="amount" id="payAmount"></div>
+        <img class="qr hidden" id="payQr" alt="Código QR para pagar">
+        <p class="hint" id="payBank"></p>
+        <p>Escanea el QR desde la app de tu banco. En la <b>glosa o descripción</b> escribe el código <b id="payCode"></b>.</p>
+        <a class="btn" id="payWa" target="_blank" rel="noopener" href="#">Ya pagué: enviar comprobante</a>
+        <p class="hint">Esta página se actualiza sola cuando confirmamos tu pago. Guarda este enlace: es tu acceso.</p>
+      </section>
+    </div>
+    <div id="content"></div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap footrow">
+      <div><img src="img/logo-blanco.png" alt="Chez Michelle Pâtisserie" style="height:54px;width:auto"></div>
+      <div class="footlinks">
+        <a href="./">Catálogo</a>
+        <a href="recetas.html">Recetario</a>
+        <a href="cursos.html">Cursos y talleres</a>
+        <a href="reservas.html">Reservas</a>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/acceso.js"></script>
+</body>
+</html>

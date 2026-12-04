@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cursos y talleres · Chez Michelle</title>
+  <meta name="description" content="Cursos grabados y talleres presenciales de pastelería con Chez Michelle.">
+  <meta name="theme-color" content="#0F1430">
+  <link rel="icon" href="img/logo-azul.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="cursos">
+  <header class="top" style="padding-bottom:16px">
+    <div class="wrap toprow">
+      <a href="./" class="brand"><img class="logo" src="img/logo-blanco.png" alt="Chez Michelle Pâtisserie"></a>
+      <nav class="mainnav" aria-label="Secciones">
+        <a href="./" data-nav="catalogo">Catálogo</a>
+        <a href="recetas.html" data-nav="recetas">Recetas</a>
+        <a href="cursos.html" data-nav="cursos">Cursos y talleres</a>
+        <a href="reservas.html" data-nav="reservas">Reservas</a>
+      </nav>
+      <div class="topbtns"><button class="pill menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-label="Abrir menú">Menú</button></div>
+    </div>
+  </header>
+
+  <main id="listView">
+    <section class="hero" style="--accent:#0F1430;--accent-ink:#F4EEE4">
+      <div class="wrap"><h1>Cursos y talleres</h1><p>Aprende con nosotros: talleres presenciales en nuestra cocina y cursos grabados para ver cuando quieras.</p></div>
+    </section>
+    <div class="wrap">
+      <div class="cats" id="cChips" aria-label="Filtrar cursos"></div>
+      <div class="blog" id="cGrid" aria-live="polite"></div>
+      <div class="empty hidden" id="cEmpty"></div>
+    </div>
+  </main>
+
+  <main id="postView" class="hidden">
+    <article class="post wrap" id="post"></article>
+  </main>
+
+  <dialog class="sheet buy" id="buy" aria-labelledby="buyTitle">
+    <button class="x" type="button" data-close aria-label="Cerrar">×</button>
+    <form class="stack" id="buyForm" novalidate style="padding:28px">
+      <div class="caps" id="buyKind"></div>
+      <h2 id="buyTitle" class="serifh"></h2>
+      <p class="hint" id="buyText"></p>
+      <label class="fld">Nombre<input id="bName" autocomplete="name"></label>
+      <label class="fld">WhatsApp<input id="bPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="7xxxxxxx"></label>
+      <label class="fld">Correo (opcional)<input id="bEmail" type="email" autocomplete="email"></label>
+      <p class="msg" id="bMsg" role="status"></p>
+      <button class="btn wide" type="submit" id="bGo">Continuar</button>
+    </form>
+  </dialog>
+
+  <footer class="foot">
+    <div class="wrap footrow">
+      <div><img src="img/logo-blanco.png" alt="Chez Michelle Pâtisserie" style="height:54px;width:auto"></div>
+      <div class="footlinks">
+        <a href="./">Catálogo</a>
+        <a href="recetas.html">Recetario</a>
+        <a href="cursos.html">Cursos y talleres</a>
+        <a href="reservas.html">Reservas</a>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/cursos.js"></script>
+</body>
+</html>

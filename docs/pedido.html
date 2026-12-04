@@ -8,11 +8,17 @@
   <link rel="icon" href="img/logo-azul.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-page="catalogo">
   <header class="top" style="padding-bottom:16px">
     <div class="wrap toprow">
       <a href="./"><img class="logo" src="img/logo-blanco.png" alt="Chez Michelle Pâtisserie"></a>
-      <div class="topbtns"><a class="pill" href="./">Ver catálogo</a></div>
+      <nav class="mainnav" aria-label="Secciones">
+        <a href="./" data-nav="catalogo">Catálogo</a>
+        <a href="recetas.html" data-nav="recetas">Recetas</a>
+        <a href="cursos.html" data-nav="cursos">Cursos y talleres</a>
+        <a href="reservas.html" data-nav="reservas">Reservas</a>
+      </nav>
+      <div class="topbtns"><button class="pill menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-label="Abrir menú">Menú</button></div>
     </div>
   </header>
 
@@ -49,6 +55,7 @@
     </section>
   </main>
 
+  <script type="module" src="js/nav.js"></script>
   <script type="module" src="js/pedido.js"></script>
 </body>
 </html>
