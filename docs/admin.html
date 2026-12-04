@@ -34,13 +34,59 @@
 
   <section id="panel" class="adm hidden">
     <div class="tabs" role="tablist">
-      <button type="button" data-tab="prod" aria-selected="true">Productos</button>
+      <button type="button" data-tab="ped" aria-selected="true">Pedidos <span id="pedCount"></span></button>
+      <button type="button" data-tab="res" aria-selected="false">Reservas</button>
+      <button type="button" data-tab="mot" aria-selected="false">Motos</button>
+      <button type="button" data-tab="prod" aria-selected="false">Productos</button>
       <button type="button" data-tab="seas" aria-selected="false">Temporadas</button>
-      <button type="button" data-tab="conf" aria-selected="false">Datos de contacto</button>
+      <button type="button" data-tab="conf" aria-selected="false">Datos y pagos</button>
     </div>
     <div class="msg" id="admMsg" role="status"></div>
 
-    <div data-pane="prod">
+    <div data-pane="ped">
+      <div class="bar">
+        <select id="oFilter" aria-label="Qué pedidos ver">
+          <option value="activos">Pedidos en curso</option>
+          <option value="hoy">Todos los de hoy</option>
+          <option value="todos">Todos</option>
+        </select>
+        <button class="sm" type="button" id="oReload">Actualizar</button>
+        <span class="hint" id="oAuto"></span>
+      </div>
+      <div class="rows" id="oRows"></div>
+    </div>
+
+    <div data-pane="res" class="hidden">
+      <div class="bar">
+        <select id="rvFilter" aria-label="Qué reservas ver">
+          <option value="prox">Próximas</option>
+          <option value="sol">Solicitudes de celebración</option>
+          <option value="todas">Todas</option>
+        </select>
+      </div>
+      <div class="rows" id="rvRows"></div>
+      <h3 class="caps" style="margin:30px 0 10px">Turnos de brunch</h3>
+      <form class="bar" id="slForm">
+        <select id="slDay" aria-label="Día"><option value="6">Sábado</option><option value="0">Domingo</option><option value="1">Lunes</option><option value="2">Martes</option><option value="3">Miércoles</option><option value="4">Jueves</option><option value="5">Viernes</option></select>
+        <input id="slTime" type="time" required aria-label="Hora">
+        <input id="slCap" type="number" min="1" value="20" required aria-label="Personas por turno" style="width:110px">
+        <button class="sm" type="submit">+ Agregar turno</button>
+      </form>
+      <div class="rows" id="slRows"></div>
+    </div>
+
+    <div data-pane="mot" class="hidden">
+      <form class="form" id="mForm">
+        <label class="fld">Nombre<input id="mName" required></label>
+        <label class="fld">WhatsApp (con 591)<input id="mPhone" inputmode="tel" placeholder="5917xxxxxxx" required></label>
+        <label class="fld">Zona<input id="mZone" placeholder="Equipetrol, Norte…"></label>
+        <div class="fld" style="justify-content:flex-end"><button class="big" type="submit">+ Agregar moto</button></div>
+      </form>
+      <p class="hint">Cuando se confirma el pago de un pedido con delivery, a todas las motos activas les llega la ubicación por WhatsApp. La primera que responde con su precio se lleva el pedido.</p>
+      <div class="rows" id="mRows"></div>
+    </div>
+
+    <div data-pane="prod" class="hidden">
       <form class="form hidden" id="pForm">
         <label class="fld">Nombre<input id="fName" required></label>
         <label class="fld">Categoría<input id="fCat" list="catList" required></label>
@@ -82,11 +128,17 @@
         <label class="fld">WhatsApp de pedidos (con código de país)<input id="cfWa" inputmode="tel" placeholder="59176673762"></label>
         <label class="fld">Horarios<input id="cfHours"></label>
         <label class="fld full">Dirección<input id="cfAddr"></label>
+        <label class="fld full">Dirección de retiro (pick up)<input id="cfPick"></label>
+        <label class="fld">QR de cobro del banco<input id="cfQr" type="file" accept="image/*"></label>
+        <div class="fld">Vista<img id="cfQrPrev" alt="" style="width:120px;height:120px;object-fit:contain;background:#fff"></div>
+        <label class="fld">Texto bajo el QR (banco y titular)<input id="cfBank" placeholder="BNB · Michelle Levy"></label>
+        <label class="fld">El delivery se paga<select id="cfDelPay"><option value="moto">Al motoquero, al recibir</option><option value="qr">Con un segundo QR, antes de salir</option></select></label>
         <div class="full bar"><button class="big" type="submit">Guardar</button></div>
       </form>
     </div>
   </section>
 
   <script type="module" src="js/admin.js"></script>
+  <script type="module" src="js/admin-ops.js"></script>
 </body>
 </html>

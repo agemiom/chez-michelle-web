@@ -13,6 +13,7 @@
     <div class="toprow">
       <img class="logo" src="img/logo-blanco.png" alt="Chez Michelle Pâtisserie">
       <div class="topbtns">
+        <a class="pill" href="reservas.html">Reservas</a>
         <button class="pill" id="cartBtn" type="button">Mi pedido · <span id="cartCount">0</span></button>
       </div>
     </div>
@@ -43,12 +44,28 @@
     <div class="dh"><h2>Mi pedido</h2><button class="x" id="closeCart" type="button" aria-label="Cerrar">×</button></div>
     <div class="db">
       <div id="cartList"></div>
-      <div class="tot"><span>Total estimado</span><span id="cartTotal">Bs 0</span></div>
+      <div class="tot"><span>Subtotal</span><span id="cartTotal">Bs 0</span></div>
+      <div class="seg" role="radiogroup" aria-label="Cómo lo recibís">
+        <label><input type="radio" name="mode" value="pickup" checked> Pick up</label>
+        <label><input type="radio" name="mode" value="delivery"> Delivery</label>
+      </div>
       <label class="fld">Tu nombre<input id="cName" autocomplete="name"></label>
-      <label class="fld">Fecha que lo necesitás<input id="cDate" type="date"></label>
+      <label class="fld">Tu WhatsApp<input id="cPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="7xxxxxxx"></label>
+      <div class="two">
+        <label class="fld">Para el día<input id="cDate" type="date"></label>
+        <label class="fld">Hora<input id="cTime" type="time"></label>
+      </div>
+      <div id="delBox" class="hidden" style="display:flex;flex-direction:column;gap:12px">
+        <label class="fld">Dirección de entrega<input id="cAddr" autocomplete="street-address" placeholder="Barrio, calle, número"></label>
+        <label class="fld">Referencia<input id="cRef" placeholder="Casa blanca, portón negro…"></label>
+        <button class="big alt" type="button" id="geoBtn">📍 Usar mi ubicación actual</button>
+        <div class="hint" id="geoMsg"></div>
+      </div>
       <label class="fld">Algo más que debamos saber<textarea id="cNote" rows="2"></textarea></label>
-      <a class="big" id="sendWa" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar pedido por WhatsApp</a>
-      <div class="hint">Se abre WhatsApp con tu pedido escrito. Chez Michelle te confirma disponibilidad y el total final.</div>
+      <div class="msg" id="cMsg" role="status"></div>
+      <button class="big" type="button" id="payBtn">Confirmar y pagar con QR</button>
+      <div class="hint" id="payHint">Pagás los productos con QR. Si elegís delivery, apenas se confirma el pago cotizamos tu envío con nuestras motos y te avisamos el costo por WhatsApp.</div>
+      <a class="big alt" id="sendWa" href="#" target="_blank" rel="noopener" aria-disabled="true">Prefiero pedir por WhatsApp</a>
     </div>
   </aside>
 

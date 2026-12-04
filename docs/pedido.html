@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Tu pedido · Chez Michelle</title>
+  <link rel="icon" href="img/logo-azul.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top" style="padding-bottom:22px">
+    <div class="toprow">
+      <a href="./"><img class="logo" src="img/logo-blanco.png" alt="Chez Michelle Pâtisserie"></a>
+      <div class="topbtns"><a class="pill" href="./">Volver al catálogo</a></div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="box">
+      <div class="caps" id="oCode">Tu pedido</div>
+      <h2 id="oTitle">Cargando tu pedido…</h2>
+      <ol class="steps" id="oSteps"></ol>
+    </section>
+
+    <section class="box hidden" id="payBox">
+      <h2>Pagá con QR</h2>
+      <div class="amount" id="payAmount"></div>
+      <img class="qr hidden" id="payQr" alt="Código QR para pagar">
+      <p class="hint" id="payBank"></p>
+      <p>Escaneá el QR desde la app de tu banco. En la <b>glosa o descripción</b> poné el código <b id="payCode"></b> para que lo identifiquemos rápido.</p>
+      <a class="big" id="payWa" target="_blank" rel="noopener" href="#">Ya pagué · enviar comprobante</a>
+      <p class="hint">Esta página se actualiza sola cuando se confirma tu pago.</p>
+    </section>
+
+    <section class="box hidden" id="delBox">
+      <h2 id="delTitle"></h2>
+      <div class="amount" id="delAmount"></div>
+      <p id="delText"></p>
+      <img class="qr hidden" id="delQr" alt="Código QR para pagar el delivery">
+    </section>
+
+    <section class="box">
+      <div class="caps">Detalle</div>
+      <div id="oItems"></div>
+      <div class="tot"><span>Productos</span><span id="oSub"></span></div>
+      <div class="tot hidden" id="oDelRow"><span>Delivery</span><span id="oDel"></span></div>
+      <div class="hint" id="oWhen"></div>
+    </section>
+  </main>
+
+  <script type="module" src="js/pedido.js"></script>
+</body>
+</html>

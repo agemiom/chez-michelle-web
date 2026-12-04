@@ -84,6 +84,34 @@ button { cursor: pointer; }
 .big[aria-disabled="true"] { opacity: .5; }
 .hint { font-size: 13px; color: var(--soft); }
 
+/* Checkout */
+.seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--navy); border-radius: 999px; overflow: hidden; }
+.seg label { display: flex; align-items: center; justify-content: center; min-height: 46px; cursor: pointer; font-size: 15px; letter-spacing: .06em; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg label:has(input:checked) { background: var(--navy); color: #F4EEE4; }
+.seg label:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: -4px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* Páginas de pedido y reservas */
+.page { max-width: 720px; margin: 0 auto; padding: 28px max(5vw, 16px) 60px; display: flex; flex-direction: column; gap: 18px; }
+.box { background: var(--paper); padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+.box h2 { margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 30px; line-height: 1.1; }
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
+.steps li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; padding: 8px 0; color: var(--soft); }
+.steps li::before { content: ''; width: 14px; height: 14px; margin: 5px; border-radius: 50%; border: 1.5px solid var(--line); }
+.steps li.done { color: var(--ink); }
+.steps li.done::before { background: #5E6B58; border-color: #5E6B58; }
+.steps li.now { color: var(--ink); font-weight: 500; }
+.steps li.now::before { border-color: var(--gold); background: var(--gold); box-shadow: 0 0 0 4px rgba(180, 138, 78, .25); }
+.qr { width: min(280px, 100%); aspect-ratio: 1; object-fit: contain; background: #fff; padding: 10px; align-self: center; border: 1px solid var(--line); }
+.amount { font-size: 34px; font-weight: 500; text-align: center; }
+.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+.slots button { min-height: 52px; border: 1px solid var(--line); background: var(--bg); border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 16px; }
+.slots button small { font-size: 12px; color: var(--soft); }
+.slots button[aria-pressed="true"] { background: var(--navy); color: #F4EEE4; border-color: var(--navy); }
+.slots button[aria-pressed="true"] small { color: #D8D2C6; }
+.slots button:disabled { opacity: .45; cursor: not-allowed; }
+
 /* Panel de administración */
 .adm { padding: 24px max(5vw, 16px) 60px; max-width: 1300px; }
 .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }

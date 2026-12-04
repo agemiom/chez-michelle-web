@@ -2,7 +2,7 @@ import { supabase, ACCENTS, esc, money, safeImg } from './datos.js';
 
 const $ = (id) => document.getElementById(id);
 const st = { seasons: [], products: [], notes: {} };
-let editP = null, editS = null, newImg;
+let editP = null, editS = null, newImg, qrUrl = '';
 const msg = (t) => { $('admMsg').textContent = t || ''; };
 const slugify = (s) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50);
 
@@ -28,6 +28,7 @@ async function showPanel() {
   $('panel').classList.remove('hidden');
   $('logout').classList.remove('hidden');
   await reload();
+  window.dispatchEvent(new Event('cm-panel'));
 }
 
 async function reload() {
@@ -43,6 +44,8 @@ async function reload() {
   st.notes = Object.fromEntries((n.data || []).map((x) => [x.product_id, x.notes]));
   const cf = c.data || {};
   $('cfWa').value = cf.wa || ''; $('cfHours').value = cf.hours || ''; $('cfAddr').value = cf.addr || '';
+  $('cfPick').value = cf.pickup_addr || ''; $('cfBank').value = cf.qr_bank || ''; $('cfDelPay').value = cf.delivery_pay || 'moto';
+  qrUrl = cf.qr_img || ''; $('cfQrPrev').src = safeImg(qrUrl) || 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
   draw();
 }
 
@@ -199,8 +202,21 @@ $('sRows').addEventListener('click', async (e) => {
 
 $('cForm').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const { error } = await supabase.from('settings').upsert({ id: 'site', wa: $('cfWa').value.replace(/\D/g, ''), hours: $('cfHours').value.trim(), addr: $('cfAddr').value.trim() });
+  const { error } = await supabase.from('settings').upsert({ id: 'site', wa: $('cfWa').value.replace(/\D/g, ''), hours: $('cfHours').value.trim(), addr: $('cfAddr').value.trim(),
+    pickup_addr: $('cfPick').value.trim(), qr_bank: $('cfBank').value.trim(), delivery_pay: $('cfDelPay').value, qr_img: qrUrl });
   msg(error ? 'No se pudo guardar.' : 'Datos guardados.');
+});
+
+$('cfQr').addEventListener('change', async () => {
+  const f = $('cfQr').files[0];
+  if (!f) return;
+  msg('Subiendo QR…');
+  const path = `qr/${Date.now()}.${(f.name.split('.').pop() || 'png').toLowerCase()}`;
+  const { error } = await supabase.storage.from('productos').upload(path, f, { contentType: f.type });
+  if (error) { msg('No se pudo subir el QR.'); return; }
+  qrUrl = supabase.storage.from('productos').getPublicUrl(path).data.publicUrl;
+  $('cfQrPrev').src = qrUrl;
+  msg('QR listo. Tocá Guardar para que quede.');
 });
 
 start();
