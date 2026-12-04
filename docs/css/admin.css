@@ -22,7 +22,7 @@
 .sidenav .badge-n, .bnav .badge-n { margin-left: auto; min-width: 22px; height: 22px; border-radius: 11px; background: var(--gold); color: #fff; font-size: 12px; display: inline-grid; place-items: center; padding: 0 6px; }
 .sidefoot { margin-top: auto; display: flex; flex-direction: column; gap: 2px; border-top: 1px solid rgba(255, 255, 255, .1); padding-top: 12px; }
 .mtop, .bnav { display: none; }
-.content { padding: 28px clamp(16px, 3vw, 40px) 60px; max-width: 1320px; width: 100%; margin-inline: auto; }
+.content { padding: 28px clamp(16px, 3vw, 40px) 60px; max-width: 1320px; width: 100%; justify-self: center; box-sizing: border-box; }
 .phead { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
 .phead h1 { margin: 0; font-family: var(--display); font-style: italic; font-weight: 400; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.1; }
 .pact { display: flex; gap: 8px; flex-wrap: wrap; }
