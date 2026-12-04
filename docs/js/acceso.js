@@ -43,7 +43,7 @@ function draw(e) {
   if (isRecipe) {
     const r = e.recipe || {};
     const im = (r.images || []).map(safeImg).filter(Boolean)[0];
-    $('content').innerHTML = `<article class="post" style="padding-inline:0">
+    $('accContent').innerHTML = `<article class="post" style="padding-inline:0">
       <h1>${esc(r.title || e.title)}</h1>${r.excerpt ? `<p class="lede">${esc(r.excerpt)}</p>` : ''}
       ${im ? `<img class="cover" src="${esc(im)}" alt="">` : ''}
       ${paid && e.content ? recipeBody(e.content) : ''}</article>`;
@@ -51,7 +51,7 @@ function draw(e) {
   }
   const c = e.course || {};
   if (pres) {
-    $('content').innerHTML = paid ? `<div class="ticket" style="margin-top:16px">
+    $('accContent').innerHTML = paid ? `<div class="ticket" style="margin-top:16px">
       <span class="caps">Tu entrada</span><h2 class="serifh">${esc(c.title)}</h2>
       ${c.starts_at ? `<p><b>${esc(fmtDate(c.starts_at))}</b> a las <b>${esc(fmtHour(c.starts_at))}</b>${c.duration ? ` · ${esc(c.duration)}` : ''}</p>` : ''}
       ${c.place ? `<p>📍 ${esc(c.place)}</p>` : ''}${c.includes ? `<p class="hint">Incluye: ${esc(c.includes)}</p>` : ''}
@@ -60,7 +60,7 @@ function draw(e) {
   }
   const lessons = e.lessons || [];
   const playable = lessons.filter((l) => videoEmbed(l.video_url));
-  $('content').innerHTML = `<section class="stack" style="gap:16px;margin-top:16px">
+  $('accContent').innerHTML = `<section class="stack" style="gap:16px;margin-top:16px">
     ${playable.length ? `<div class="player" id="player"></div><h2 class="serifh" id="nowTitle" style="font-size:26px"></h2><p class="hint" id="nowDesc"></p>` : ''}
     <ol class="lessons">${lessons.map((l, i) => `<li data-l="${esc(l.id)}"><span class="n">${i + 1}</span><div>${esc(l.title)}${l.duration ? `<small>${esc(l.duration)}</small>` : ''}</div>${videoEmbed(l.video_url) ? `<button type="button" data-play="${esc(l.id)}">${paid ? 'Ver clase' : 'Ver muestra'}</button>` : `<span class="hint">${paid ? '' : '🔒'}</span>`}</li>`).join('')}</ol>
   </section>`;
@@ -68,9 +68,9 @@ function draw(e) {
     const l = lessons.find((x) => x.id === id); if (!l) return;
     $('player').innerHTML = `<iframe src="${esc(videoEmbed(l.video_url))}" title="${esc(l.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
     $('nowTitle').textContent = l.title; $('nowDesc').textContent = l.description || '';
-    $('content').querySelectorAll('[data-l]').forEach((li) => li.setAttribute('aria-current', String(li.dataset.l === id)));
+    $('accContent').querySelectorAll('[data-l]').forEach((li) => li.setAttribute('aria-current', String(li.dataset.l === id)));
   };
-  $('content').querySelectorAll('[data-play]').forEach((b) => b.onclick = () => { play(b.dataset.play); $('player').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  $('accContent').querySelectorAll('[data-play]').forEach((b) => b.onclick = () => { play(b.dataset.play); $('player').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   if (playable[0]) play(playable[0].id);
 }
 load();

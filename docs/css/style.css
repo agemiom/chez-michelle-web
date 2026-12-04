@@ -303,7 +303,7 @@ button { cursor: pointer; }
 .buy { width: min(480px, calc(100% - 32px)); }
 .buy[open] { display: block; }
 @media (max-width: 760px) { .buy { width: 100%; } }
-#content { max-width: 760px; margin: 0 auto; }
+#accContent { max-width: 760px; margin: 0 auto; }
 .cover { max-height: 460px; }
 @media (max-width: 899px) { .mainnav a[aria-current="page"] { color: var(--ink); } }
 @media (max-width: 860px) { .course-head .course-box { order: -1; } }
