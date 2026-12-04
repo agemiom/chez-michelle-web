@@ -1,7 +1,8 @@
 /* Chez Michelle · Pâtisserie
    Azul noche del logo, crema de los catálogos, rosa empolvado de galletas y menta de las cajas de Navidad.
-   Jost fina como el logo y Cormorant itálica para los títulos. */
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap');
+   Bodoni Moda itálica para los títulos (alto contraste, de pastelería francesa)
+   y Hanken Grotesk para leer y comprar. */
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Hanken+Grotesk:wght@300..600&display=swap');
 
 :root {
   --navy: #0F1430;
@@ -17,10 +18,12 @@
   --accent-ink: #F4EEE4;
   --pad: clamp(16px, 4vw, 40px);
   --r: 10px;
+  --display: 'Bodoni Moda', Didot, 'Bodoni 72', serif;
+  --sans: 'Hanken Grotesk', system-ui, sans-serif;
 }
 * { box-sizing: border-box; min-width: 0; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 Jost, system-ui, sans-serif; overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--sans); font-optical-sizing: auto; overflow-x: clip; }
 body.lock { overflow: hidden; }
 img { max-width: 100%; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -29,7 +32,7 @@ button { cursor: pointer; }
 .hidden { display: none !important; }
 .caps { text-transform: uppercase; letter-spacing: .2em; font-size: 12px; color: var(--soft); }
 .wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding-inline: var(--pad); }
-.serif { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; }
+.serif { font-family: var(--display); font-style: italic; font-weight: 400; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
 /* Botones */
@@ -61,7 +64,7 @@ button { cursor: pointer; }
 
 /* Portada de colección */
 .hero { background: var(--accent); color: var(--accent-ink); padding: clamp(28px, 5vw, 56px) 0; transition: background .3s; }
-.hero h1 { margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: clamp(36px, 6vw, 64px); line-height: 1.02; text-wrap: balance; }
+.hero h1 { margin: 0; font-family: var(--display); font-style: italic; font-weight: 400; font-size: clamp(30px, 5vw, 54px); line-height: 1.08; letter-spacing: -.01em; text-wrap: balance; }
 .hero p { margin: 10px 0 0; max-width: 62ch; font-size: 17px; opacity: .9; }
 .hero .note { margin-top: 16px; display: inline-block; border: 1px solid currentColor; border-radius: 999px; padding: 6px 16px; font-size: 14px; }
 
@@ -95,13 +98,12 @@ button { cursor: pointer; }
   .tag.right { right: 6px; }
 }
 
-/* Cómo funciona */
-.howto { background: var(--paper); padding: 44px 0; }
-.steps3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
-.steps3 h3 { margin: 8px 0 4px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 26px; }
-.steps3 p { margin: 0; color: var(--soft); }
-.steps3 .n { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--gold); color: var(--gold); display: inline-grid; place-items: center; font-size: 14px; }
-@media (max-width: 700px) { .steps3 { grid-template-columns: 1fr; gap: 18px; } }
+/* Cómo pedir: barra corta debajo de la portada */
+.howbar { list-style: none; margin: 0; padding: 14px 0; display: flex; gap: 10px 28px; flex-wrap: wrap; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--ink); counter-reset: paso; }
+.howbar li { display: flex; align-items: center; gap: 10px; counter-increment: paso; }
+.howbar li::before { content: counter(paso); width: 24px; height: 24px; border-radius: 50%; background: var(--navy); color: #F4EEE4; font-size: 12px; display: inline-grid; place-items: center; flex: none; }
+.howbar b { font-weight: 600; }
+@media (max-width: 640px) { .howbar { flex-direction: column; gap: 8px; padding: 14px 0 12px; font-size: 13.5px; } }
 
 .foot { background: var(--navy); color: #D8D2C6; padding: 36px 0 calc(36px + env(safe-area-inset-bottom)); font-size: 15px; }
 .footrow { display: flex; gap: 28px; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; }
@@ -132,7 +134,7 @@ button { cursor: pointer; }
 .dots button { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 0; background: rgba(247, 242, 234, .6); }
 .dots button[aria-current="true"] { background: #fff; width: 22px; border-radius: 5px; }
 .pinfo { padding: clamp(22px, 3vw, 36px); overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
-.pinfo h2 { margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: clamp(30px, 4vw, 40px); line-height: 1.05; }
+.pinfo h2 { margin: 0; font-family: var(--display); font-style: italic; font-weight: 400; font-size: clamp(26px, 3.4vw, 34px); line-height: 1.1; }
 .pinfo p { margin: 0; color: var(--soft); }
 .opts { border: 0; padding: 0; margin: 6px 0 0; display: flex; flex-direction: column; gap: 8px; }
 .opts legend { margin-bottom: 8px; padding: 0; }
@@ -162,7 +164,7 @@ button { cursor: pointer; }
 .drawer { position: fixed; inset: 0 0 0 auto; width: min(460px, 100%); background: var(--paper); box-shadow: -12px 0 40px rgba(0, 0, 0, .2); transform: translateX(105%); transition: transform .25s ease; z-index: 20; display: flex; flex-direction: column; }
 .drawer.open { transform: none; }
 .dh { background: var(--navy); color: #F4EEE4; padding: 14px 16px 14px 22px; display: flex; justify-content: space-between; align-items: center; }
-.dh h2 { margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 30px; }
+.dh h2 { margin: 0; font-family: var(--display); font-style: italic; font-weight: 400; font-size: 26px; }
 .x { background: transparent; border: 0; color: inherit; font-size: 28px; width: 44px; height: 44px; }
 .db { padding: 18px 22px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 18px; }
 .db > * { flex-shrink: 0; }
@@ -196,7 +198,7 @@ button { cursor: pointer; }
 /* Páginas de pedido y reservas */
 .page { max-width: 720px; margin: 0 auto; padding: 28px var(--pad) 60px; display: flex; flex-direction: column; gap: 16px; }
 .box { background: var(--paper); padding: clamp(18px, 3vw, 26px); display: flex; flex-direction: column; gap: 12px; border-radius: 6px; }
-.box h2 { margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 30px; line-height: 1.1; }
+.box h2 { margin: 0; font-family: var(--display); font-style: italic; font-weight: 400; font-size: 26px; line-height: 1.15; }
 .box p { margin: 0; }
 .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .steps li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; padding: 7px 0; color: var(--soft); }
