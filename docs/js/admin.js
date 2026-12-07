@@ -713,6 +713,11 @@ function pAjustes() {
         <label class="fld">Texto debajo del QR<input id="cfBank" value="${esc(c.qr_bank || '')}" placeholder="Ej.: BNB · Michelle Levy"></label>
         <p class="hint">Es la imagen del QR de tu banco. Los clientes la ven al pagar su pedido.</p>
         <button class="btn" type="submit" style="align-self:flex-start">Guardar</button></form>
+      <form class="cardx stack" id="fPass"><h2>Tu contraseña</h2>
+        <p class="hint">Entraste como ${esc(S.user?.email || '')}. Elige una contraseña para entrar sin esperar el enlace del correo.</p>
+        <label class="fld">Nueva contraseña<input id="np1" type="password" autocomplete="new-password" minlength="8"></label>
+        <label class="fld">Repítela<input id="np2" type="password" autocomplete="new-password" minlength="8"></label>
+        <button class="btn" type="submit" style="align-self:flex-start">Guardar contraseña</button></form>
       <section class="cardx stack"><h2>WhatsApp automático</h2>
         <p style="margin:0">${S.auto ? '✓ Activo: los mensajes salen solos.' : S.auto === false ? 'En <b>modo manual</b>: los mensajes se envían con un toque desde cada pedido.' : 'Revisando…'}</p>
         <p class="hint">Para que salgan solos hay que conectar la API de WhatsApp Business del número de Chez Michelle. Los pasos están en el README del proyecto.</p></section>
@@ -722,6 +727,15 @@ function pAjustes() {
     const { error } = await supabase.from('settings').upsert({ id: 'site', ...S.settings, ...patch });
     if (error) return toast('No se pudo guardar.', true);
     Object.assign(S.settings, patch); toast('Guardado.');
+  };
+  $('fPass').onsubmit = async (e) => {
+    e.preventDefault();
+    const p1 = $('np1').value, p2 = $('np2').value;
+    if (p1.length < 8) return toast('Usa al menos 8 caracteres.', true);
+    if (p1 !== p2) return toast('Las dos contraseñas no coinciden.', true);
+    const { error } = await supabase.auth.updateUser({ password: p1 });
+    if (error) return toast('No se pudo guardar la contraseña. Inténtalo de nuevo.', true);
+    $('fPass').reset(); toast('Contraseña guardada. Ya puedes entrar con tu correo y esta contraseña.');
   };
   $('fContact').onsubmit = (e) => { e.preventDefault(); save({ wa: $('cfWa').value.replace(/\D/g, ''), hours: $('cfHours').value.trim(), addr: $('cfAddr').value.trim() }); };
   $('fDel').onsubmit = (e) => { e.preventDefault(); save({ pickup_addr: $('cfPick').value.trim(), delivery_pay: $('cfDelPay').value }); };
